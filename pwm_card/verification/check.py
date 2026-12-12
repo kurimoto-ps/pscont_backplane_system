@@ -32,7 +32,7 @@ for r,c in parts.items():
 for i,p in enumerate([69,70,71,72,51,52],1):
     check('U3',p,'PWM'+str(i))
     check('U3',[15,16,17,18,20,21][i-1],'FLT'+str(i))
-for p,n in [(12,'REFCLK'),(93,'SYNC'),(26,'CS_N'),(27,'SCLK'),(28,'MISO'),(29,'MOSI')]:check('U3',p,n)
+for p,n in [(12,'HSE12'),(93,'SYNC'),(26,'CS_N'),(27,'SCLK'),(28,'MISO'),(29,'MOSI')]:check('U3',p,n)
 fixture=Path('../test_adapters/jparc_bench_adapter/verification/pin_connectivity.csv')
 bench={a['Pin']:a for a in csv.DictReader(fixture.open(encoding='utf-8-sig')) if a['Reference']=='J2'}
 assert len(bench)==len(nodes['J1'])==48

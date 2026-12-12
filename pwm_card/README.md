@@ -1,10 +1,12 @@
-# 6 CH PWMカード　Rev. 0.5
+# 6 CH PWMカード　Rev. 0.6
 
-**[設計根拠とセルフレビュー PDF](PWM6_design_review.pdf)**　1～12ページは回路図と同じ番号。13ページは停止時間と試験計画、14ページはメーカー資料。
+**[PWM出力の許可条件を1枚で見る（PDF）](PWM6_enable.pdf)** · [画像](PWM6_enable.png)
+
+**[設計根拠とセルフレビュー PDF](PWM6_design_review.pdf)**　1～13ページは回路図と同じ番号。14ページは起動と同期、15ページは停止時間と試験計画、16ページはメーカー資料。
 
 試作前の回路案。5 V低下・復帰時の誤発光防止、4 W枠と上流保護、A/B間のハード停止、光路の余裕は未解決。実ゲート接続・製造は未承認。
 
-[KiCad 10](pwm6.kicad_pro) · [回路図 PDF](pwm6.pdf) · [部品表](BOM.csv) · [マイコン選定](verification/mcu_selection.md) · [両社在庫](verification/inventory_rev05.csv) · [検証範囲](verification/review.md) · [作業メモ](work_notes/README.md)
+[KiCad 10](pwm6.kicad_pro) · [回路図 PDF](pwm6.pdf) · [部品表](BOM.csv) · [マイコン選定](verification/mcu_selection.md) · [両社在庫](verification/inventory_rev06.csv) · [検証範囲](verification/review.md) · [作業メモ](work_notes/README.md)
 
 STM32G474VBT6（LQFP100、Flash 128 KB）のHRTIMで6本のゲート指令を生成する。試験は模擬負荷で行う。J1の12 VをF1経由で受け、U1が3.3 Vのロジック、U2が5 Vの光入出力を給電する。
 
@@ -13,7 +15,14 @@ STM32G474VBT6（LQFP100、Flash 128 KB）のHRTIMで6本のゲート指令を生
 | 三相 | U上 | U下 | V上 | V下 | W上 | W下 |
 | 2象限チョッパ3パラ | S1 | S4 | S1 | S4 | S1 | S4 |
 
-三相は3組の相補PWMで、デッドタイム設定は0～20 µs、100 ns刻み。チョッパは同一dutyでキャリアを180°ずらす。S2とS3はダイオード。周波数は1～2 kHz。REFCLKを基準とし、SYNCで位相を合わせる。SPI1で運転中はduty指令、停止中は設定と異常CH情報を扱う。設定範囲は実機での許容範囲を保証しない。
+三相は3組の相補PWMで、デッドタイム設定は0～20 µs、100 ns刻み。チョッパは同一dutyでキャリアを180°ずらす。S2とS3はダイオード。周波数は1～2 kHz。固定12 MHzを基準とし、SYNCでPWMの位相原点を合わせる。SPI1で運転中はduty指令、停止中は設定と異常CH情報を扱う。設定範囲は実機での許容範囲を保証しない。
+
+## 加速器への同期（回路図04・13・03・07・06）
+
+1. J1のa1/b1で受ける12 MHzが加速器の基準。a2/b2のSYNCはタイマ開始信号、a3/b3のSCLKはSPI通信用。いずれも別配線。
+2. U3は内蔵発振器で起動。PC6/PC7からI²CでU51を設定する。Y1の48 MHzを使い、入力がなくても公称12 MHzを生成する。設定と周波数の確認後、PF0に入るHSE12をマイコンの動作基準に使う。基準入力が有効になればU51が追従する。
+3. U51の入力検出と同期成立が両方そろわなければ、U22とU19が運転を禁止する。入力が途切れると、履歴に応じた保持または自走で診断を継続する設計。HILSにも同じ禁止条件を適用する。同期復帰時はキャリアを合わせ、改めて運転を許可する。
+4. U51の設定ファイル、マイコンの起動処理、入力断検出時間、カード間の位相差は未検証。Y1故障は加速器入力断とは別に扱う。[設定・実測項目](verification/clock_config.md)
 
 ## 接続
 
@@ -29,8 +38,8 @@ STM32G474VBT6（LQFP100、Flash 128 KB）のHRTIMで6本のゲート指令を生
 
 光モードではRUNを共通条件として別々のAND回路で光とHILSを駆動する。HILSモードでは光送信を禁止し、LVDS入力で各CHの応答を模擬する。J4のPWMはLowでON、応答とREADYはLowで正常。実際の光路は模擬できない。
 
-## Rev. 0.5の照合
+## Rev. 0.6の照合
 
 J2は4番SWDIO、6番SWCLK、8番SWO、12番NRST、13番PC11受信、14番PC10送信。5・7番GND。1・2・9・10・11番は未接続。SWOとUART4はファーム設定が必要。JTAGには非対応。
 
-NUCLEO-G474REとの違いと採用パッケージの根拠はレビュー3ページを参照。VBATにC69、VDDAにC17の10 nFを採用。光送信器3・4番をGNDとし、送受信器の固定脚5・8番を個別の電気的に独立したランドに変更した。[参照資料一覧](verification/sources_rev05.csv)
+NUCLEO-G474REとの違いと採用パッケージの根拠はレビュー3ページを参照。VBATにC69、VDDAにC17の10 nFを採用。光送信器3・4番をGNDとし、送受信器の固定脚5・8番を個別の電気的に独立したランドに変更した。[参照資料一覧](verification/sources_rev06.csv)

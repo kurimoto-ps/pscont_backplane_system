@@ -1,0 +1,95 @@
+"""Draw the single-sheet PWM6 Rev. 0.6 enable diagram. Run with python3 and PyGObject."""
+from pathlib import Path
+import cairo,gi,math
+gi.require_version('Pango','1.0')
+gi.require_version('PangoCairo','1.0')
+from gi.repository import Pango,PangoCairo
+repo=Path(__file__).resolve().parents[1]
+s=cairo.PDFSurface(str(repo/'PWM6_enable.pdf'),1190.55,841.89)
+s.set_metadata(cairo.PDF_METADATA_TITLE,'PWM6　運転許可の条件　Rev. 0.6')
+c=cairo.Context(s)
+c.scale(1190.55/1400,1190.55/1400)
+ink='16354A'; green='006C65'; soft='E7F5F1'; gray='466273'; white='FFFFFF'
+line='456375'; gold='984114'; blue='234F85'; light='EEF4FB'
+def color(v):
+    c.set_source_rgb(*(int(v[i:i+2],16)/255 for i in (0,2,4)))
+def box(x,y,w,h,col):
+    color(col);c.rectangle(x,y,w,h);c.fill()
+def text(x,y,w,v,size=17,col=ink,bold=False,center=True):
+    lay=PangoCairo.create_layout(c)
+    f=Pango.FontDescription('Noto Sans CJK JP')
+    f.set_absolute_size(1024*size)
+    if bold:f.set_weight(Pango.Weight.BOLD)
+    lay.set_font_description(f);lay.set_text(v,-1)
+    width,height=lay.get_pixel_size()
+    assert width<=w+1,(v,width,w)
+    color(col);c.move_to(x+((w-width)/2 if center else 0),y-height/2)
+    PangoCairo.show_layout(c,lay)
+def edge(*pts,arr=True,col=line):
+    color(col);c.set_line_width(2.6);c.move_to(*pts[0])
+    for p in pts[1:]:c.line_to(*p)
+    c.stroke()
+    if arr:
+        x,y=pts[-1];a,b=pts[-2];theta=math.atan2(y-b,x-a)
+        c.save();c.translate(x,y);c.rotate(theta)
+        c.move_to(0,0);c.line_to(-11,5.5);c.line_to(-11,-5.5);c.close_path();c.fill();c.restore()
+def node(x,y):
+    color(line);c.arc(x,y,4.3,0,2*math.pi);c.fill()
+def caption(x,y,t):
+    text(x,y,750,t,18,green,True,False)
+def card(x,w,title,a,b,n):
+    box(x,145,w,151,'F0F5F7');box(x,145,w,4,green)
+    text(x,176,w,title,21,ink,True)
+    text(x,211,w,a,16);text(x,236,w,b,16)
+    text(x,272,w,n,15,green,True)
+def block(x,y,w,h,t,sub,bg=ink):
+    box(x,y,w,h,bg)
+    text(x,y+h/2-14,w,t,21,white,True)
+    text(x,y+h/2+17,w,sub,16,white)
+box(0,0,1400,990,white);box(0,0,1400,9,green)
+text(44,50,1120,'PWM出力を許可する条件',32,ink,True,False)
+text(1120,50,238,'PWM6    /    Rev. 0.6',18,gray,True)
+text(45,88,1290,'上から順に確認する。カード内の条件かマスターの許可が一つでも外れると、このカードの6チャンネルすべての出力を禁止する。',19,ink,False,False)
+caption(44,122,'01    カード内の条件　　4項目すべてが必要')
+card(44,338,'運転モードを選択','実機　J3の1–2番を短絡','試験　J3の2–3番を短絡し、HILS準備完了','MODE_OK     図05')
+card(398,296,'マイコンが動作中','初期化が完了し、処理の進行を','知らせるパルスが途切れていない','MCU_OK  ＋  WD_OK     図03・07')
+card(710,302,'加速器に同期','12 MHzの入力があり、','基板内のクロックが同期している','REF_OK  ＋  LOCK_OK     図13')
+card(1028,328,'全6チャンネルが正常','実機は光、試験はHILSの応答を監視','異常が解消し、異常の記憶も解除済み','ALL_GOOD     図05・06')
+for x in [213,546,861,1192]:edge((x,296),(x,320),arr=False)
+edge((213,320),(1192,320),arr=False)
+for x in [546,861,700]:node(x,320)
+edge((700,320),(700,340))
+block(475,340,450,80,'カード正常　LOCAL_OK','4項目がすべて成立　／　U19')
+edge((925,380),(1000,380))
+text(1010,367,346,'マスターへ正常・異常を通知',17,gray,True)
+text(1010,393,346,'SLOT_OK_N　正常時は低、異常時は高',15,gray)
+caption(44,455,'02    マスターの許可と起動操作')
+edge((700,420),(700,478))
+box(44,478,346,86,light)
+text(44,504,346,'マスターが運転を許可',20,blue,True)
+text(44,536,346,'PERMIT_N が低い　／　図04・05',16,blue)
+edge((390,521),(475,521))
+block(475,478,450,86,'起動できる状態　ARM_EN','カード正常  ＋  マスター許可　／　U19')
+box(984,476,372,249,'FFF2E6')
+text(1005,505,335,'停止後は自動で再始動しない',20,gold,True,False)
+for i,t in enumerate(['条件が外れると、U20が起動の記憶を消す。','ゲート異常のときは、まず原因を取り除く。','次に CLR_CLK で異常の記憶を解除する。','全条件がそろい、同期を確認してから','ARM_CLK をもう一度立ち上げる。']):
+    text(1005,546+32*i,335,t,15.5,ink,False,False)
+edge((700,564),(700,609))
+box(44,609,346,105,light)
+text(44,636,346,'マイコンから起動指令',20,blue,True)
+text(44,665,346,'ARM_EN 成立後に ARM_CLK を',16,blue)
+text(44,690,346,'低い状態から高い状態に変える',16,blue)
+edge((390,661),(475,661))
+block(475,609,450,105,'起動指令を記憶　ARMED','ARM_EN が続く間だけ保持　／　U20',blue)
+edge((700,714),(700,751))
+edge((700,586),(951,586),(951,791),(925,791))
+node(700,586)
+caption(44,793,'03    出力先ごとの許可')
+block(475,751,450,80,'共通の運転許可　RUN','現在の許可 ARM_EN  ＋  起動の記憶 ARMED　／　U22',green)
+edge((700,831),(700,852),(365,852),(365,873))
+edge((700,852),(1035,852),(1035,873));node(700,852)
+for x,t,u in [(44,'電気出力　J4　｜　実機・HILS試験ともに許可','RUN が成立するとPWM指令を出力する。禁止中は全CHがOFF。'),(714,'光出力　｜　実機モードのときだけ許可','RUN と実機選択（REAL_VALID）の両方で OPT_EN が成立する。')]:
+    box(x,873,642,79,soft)
+    text(x,896,642,t,20,green,True);text(x,930,642,u,16)
+text(44,972,1312,'図中の「＋」は両方が必要という意味。許可中も、各出力がONになるのはそのチャンネルのPWM指令がONのときだけ。　回路図 05～08・13',15,gray,False,False)
+s.finish()

@@ -4,7 +4,7 @@ from pathlib import Path
 import re,sys
 root=Path('pwm6.kicad_sch').read_text()
 pages={int(pg):Path(file) for file,pg in re.findall(r'\(property "Sheetfile" "([^"]+)".*?\(page "(\d+)"',root)}
-assert set(pages)==set(range(2,13))
+assert set(pages)==set(range(2,14))
 refs=defaultdict(Counter)
 docs={}
 for pg,file in pages.items():

@@ -1,4 +1,4 @@
-"""Ideal arithmetic only. Check the Rev 0.5 U3 net names and two STM32 HRTIM plans."""
+"""Ideal arithmetic only. Check the Rev 0.6 U3 net names and two STM32 HRTIM plans."""
 from fractions import Fraction as F
 from pathlib import Path
 import csv
@@ -8,12 +8,12 @@ with (base / 'pins.csv').open(encoding='utf-8-sig') as f:
     pins = {int(p): net for r, p, net in csv.reader(f) if r == 'U3'}
 assert len(pins) == 100
 for indices, names in [
-    ([12,93,34], 'REFCLK SYNC RUN'),
+    ([12,93,34,65,66], 'HSE12 SYNC RUN CLK_SCL CLK_SDA'),
     ([26,27,28,29], 'CS_N SCLK MISO MOSI'),
     ([69,70,71,72,51,52], 'PWM1 PWM2 PWM3 PWM4 PWM5 PWM6'),
     ([15,16,17,18,20,21], 'FLT1 FLT2 FLT3 FLT4 FLT5 FLT6')]:
     assert [pins[i] for i in indices] == names.split()
-print('Rev 0.5 U3: 100 pins, 19 selected nets match')
+print('Rev 0.6 U3: 100 pins, 21 selected nets match')
 
 def deadtime(mhz, prescalers):
     # RM0440 Table 237 / RM0364 Table 85. Compare the closest valid 9-bit values.
@@ -53,3 +53,9 @@ for p in [40000,26667,20000]:
         assert sum(a)==sum(b)==2*k and b==a[p:]+a[:p]
         assert sum(x and y for x,y in zip(a,b))==max(0,4*k-2*p)
 print('G474 ideal S1/S4: equal duty and 180 degrees, 9 cases passed')
+
+# Exact nominal ratios only. No register image or lock dynamics implied.
+assert F(12000000,3)*80/2==160000000
+for f in [1000,1500,2000]:
+    ticks=round(80000000/(2*f))
+    print('requested Hz', f,'period',ticks,'actual Hz',80000000/(2*ticks),'REF cycles', 12e6*2*ticks/80e6)

@@ -643,7 +643,7 @@
 		)
 		(uuid "e6c78153-f496-5520-9ac5-04fda82a86f9")
 	)
-	(text "6U master / 16 MHz REFCLK + SYNC to all cards. Duty latches at the 1 kHz carrier peaks and valleys."
+	(text "6U master / 12 MHz REFCLK + SYNC to all cards. Duty latches at the 1 kHz carrier peaks and valleys."
 		(exclude_from_sim no)
 		(at 146.05 50.8 0)
 		(effects

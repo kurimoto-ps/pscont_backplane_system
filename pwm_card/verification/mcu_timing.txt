@@ -1,4 +1,4 @@
-Rev 0.5 U3: 100 pins, 19 selected nets match
+Rev 0.6 U3: 100 pins, 21 selected nets match
 160 MHz [6] exact 201 /201 max error (ns) 0.0
 144 MHz [6] exact 41 /201 max error (ns) 22.22222222222222
 144 MHz [0, 1, 2, 3, 4, 5, 6, 7] exact 41 /201 max error (ns) 22.22222222222222
@@ -6,3 +6,6 @@ Rev 0.5 U3: 100 pins, 19 selected nets match
 80000000 Hz, slopes 2 max error (Hz) 0.049251281030794486
 36000000 Hz, slopes 1 max error (Hz) 0.05283757338551859
 G474 ideal S1/S4: equal duty and 180 degrees, 9 cases passed
+requested Hz 1000 period 40000 actual Hz 1000.0 REF cycles 12000.0
+requested Hz 1500 period 26667 actual Hz 1499.981250234372 REF cycles 8000.1
+requested Hz 2000 period 20000 actual Hz 2000.0 REF cycles 6000.0

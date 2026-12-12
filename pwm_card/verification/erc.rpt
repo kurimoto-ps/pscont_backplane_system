@@ -1,4 +1,4 @@
-ERC report (2026-12-12T18:20:05, Encoding UTF8)
+ERC report (2026-12-12T19:04:26, Encoding UTF8)
 Report includes: Errors, Warnings
 
 ***** Sheet /
@@ -24,6 +24,8 @@ Report includes: Errors, Warnings
 ***** Sheet /11   HFBR-2522ETZ   /   optical feedback/
 
 ***** Sheet /12   HILS   /   prototype header/
+
+***** Sheet /13   Clock synchronizer/
 
  ** ERC messages: 0  Errors 0  Warnings 0
 

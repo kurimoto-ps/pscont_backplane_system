@@ -104,14 +104,14 @@ for state in product([False,True],repeat=16):
     count+=1
 print('PASS: feedback and mode selection',count,'states')
 count=0
-for state in product([False,True],repeat=11):
-    ready,wd,permit,armed,real=state[:5]
-    ok=state[5:]
-    n=dict(READY=ready,WD_OK=wd,PERMIT_N=not permit,ARMED=armed,REAL_VALID=real,
+for state in product([False,True],repeat=13):
+    ready,wd,permit,armed,real,ref_ok,lock_ok=state[:7]
+    ok=state[7:]
+    n=dict(READY=ready,WD_OK=wd,REF_OK=ref_ok,LOCK_OK=lock_ok,PERMIT_N=not permit,ARMED=armed,REAL_VALID=real,
            RX_RDY_N=True,TEST=False,REAL=real,GND=False)
     bits(n,'OK',ok)
-    gates(n,18);gates(n,19,[0,1,2]);inv(n,8);gates(n,19,[3]);gates(n,22)
-    local=ready and wd and all(ok)
+    gates(n,22,[3,2]);gates(n,18);gates(n,19,[0,1,2]);inv(n,8);gates(n,19,[3]);gates(n,22,[0,1])
+    local=ready and wd and ref_ok and lock_ok and all(ok)
     run=local and permit and armed
     assert n['SLOT_OK_N']==(not local) and n['ARM_EN']==(local and permit)
     assert n['RUN']==run and n['OPT_EN']==(run and real)
@@ -147,8 +147,8 @@ for row in csv.DictReader(open('BOM.csv',encoding='utf-8-sig')):
         if ref=='J3 shunt':continue
         assert ref not in listed
         listed[ref]=(row['MPN'],row['フットプリント候補'])
-assert actual==listed and len(listed)==200
-print('PASS: schematic vs BOM MPN, footprint and quantity for 200 parts; J3 shunt separate')
+assert actual==listed and len(listed)==229
+print('PASS: schematic vs BOM MPN, footprint and quantity for 229 parts; J3 shunt separate')
 
 with open('../backplane_board/slot_links.csv',encoding='utf-8-sig') as f:
     links=list(csv.DictReader(f))
@@ -162,3 +162,28 @@ for r in links:
     assert r['direction']==('PWM_TO_M' if base in ('B_OK','B_MISO') else 'M_TO_PWM')
     assert r['termination_ohms']=='100'
 print('PASS: 96 pair assignments and directions vs one-master slot_links.csv')
+
+# SI5342D-D-GM top view, Skyworks Rev 1.2 tables 9.1 and 9.2.
+seq('U51','NC NC GND NC Net-(U51-XA) Net-(U51-XB) NC 3V3 3V3 NC NC GND CLK_SDA CLK_SCL GND GND NC 3V3 NC Net-(U51-OUT0) 1V8 NC NC NC NC 3V3 LOCK_OK NC 3V3 REF_OK NC 1V8 NC 3V3 NC NC GND 3V3 1V8 1V8 NC NC Net-(U51-IN0) Net-(U51-IN0b) GND')
+seq('U52','1V8 NC GND 3V3 NC 3V3 GND')
+seq('Y1','3V3 GND Net-(Y1-OUT) 3V3')
+expect('U3',{12:'HSE12',65:'CLK_SCL',66:'CLK_SDA'})
+seq('U22','ARMED ARM_EN RUN RUN REAL_VALID OPT_EN GND WD_SYNC WD_OK Net-(U22-3B) Net-(U22-3B) REF_OK LOCK_OK 3V3')
+expect('U19',{5:'WD_SYNC'})
+for i,ns in enumerate(['REFCLK Net-(C70-~-Pad1)','Net-(Y1-OUT) Net-(C72-~-Pad1)','Net-(C72-~-Pad1) Net-(C73-~-Pad2)','CLK_SCL 3V3','CLK_SDA 3V3','Net-(U51-OUT0) HSE12','REF_OK GND','LOCK_OK GND'],71):
+    seq(f'R{i}',ns)
+for i,ns in enumerate(['Net-(C70-~-Pad1) Net-(U51-IN0)','GND Net-(U51-IN0b)','Net-(C72-~-Pad1) Net-(U51-XA)','GND Net-(C73-~-Pad2)','GND Net-(U51-XB)']+['3V3 GND']*7+['1V8 GND']*4+['GND 3V3','1V8 GND'],70):
+    seq(f'C{i}',ns)
+print('PASS: U51, U52, Y1, C70..87, R71..78, MCU clock, I2C and hardware inhibit')
+def pattern(fp):
+    s=Path('PWM.pretty',fp+'.kicad_mod').read_text()
+    return [(n,*map(float,(pos+' '+dim).split())) for n,pos,dim in re.findall(r'\(pad "(\d*)" smd rect\(at ([^)]*)\)\(size ([^)]*)\)',s)]
+q=pattern('Skyworks_QFN44')
+for i in range(1,45):
+    j=(i-1)%11
+    x,y,w,h=[(-3.45,j*.5-2.5,.85,.3),(j*.5-2.5,3.45,.3,.85),(3.45,2.5-j*.5,.85,.3),(2.5-j*.5,-3.45,.3,.85)][(i-1)//11]
+    assert q[i-1]==(str(i),x,y,w,h)
+assert q[44:]==[('45',0,0,5.3,5.3)]+[('',x,y,1.25,1.25) for x in (-1.8,0,1.8) for y in (-1.8,0,1.8)]
+assert pattern('ECS_3225MV')==[(str(i),x,y,1.4,1.2) for i,(x,y) in enumerate([(-1.1,.8),(1.1,.8),(1.1,-.8),(-1.1,-.8)],1)]
+assert pattern('TI_DRV0006A')==[(str(i),x,y,.45,.3) for i,(x,y) in enumerate([(-.975,-.65),(-.975,0),(-.975,.65),(.975,.65),(.975,0),(.975,-.65)],1)]+[('7',0,0,1,1.6),('',0,-.45,1,.7),('',0,.45,1,.7)]
+print('PASS: U51/U52/Y1 pad numbers, XY, dimensions and exposed-pad paste windows')
