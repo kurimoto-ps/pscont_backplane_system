@@ -147,8 +147,8 @@ for row in csv.DictReader(open('BOM.csv',encoding='utf-8-sig')):
         if ref=='J3 shunt':continue
         assert ref not in listed
         listed[ref]=(row['MPN'],row['フットプリント候補'])
-assert actual==listed and len(listed)==229
-print('PASS: schematic vs BOM MPN, footprint and quantity for 229 parts; J3 shunt separate')
+assert actual==listed and len(listed)==247
+print('PASS: schematic vs BOM MPN, footprint and quantity for 247 parts; J3 shunt separate')
 
 with open('../backplane_board/slot_links.csv',encoding='utf-8-sig') as f:
     links=list(csv.DictReader(f))

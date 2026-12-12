@@ -1,4 +1,4 @@
-"""Ideal arithmetic only. Check the Rev 0.6 U3 net names and two STM32 HRTIM plans."""
+"""Ideal arithmetic only. Check the Rev 0.7 U3 net names and two STM32 HRTIM plans."""
 from fractions import Fraction as F
 from pathlib import Path
 import csv
@@ -13,7 +13,7 @@ for indices, names in [
     ([69,70,71,72,51,52], 'PWM1 PWM2 PWM3 PWM4 PWM5 PWM6'),
     ([15,16,17,18,20,21], 'FLT1 FLT2 FLT3 FLT4 FLT5 FLT6')]:
     assert [pins[i] for i in indices] == names.split()
-print('Rev 0.6 U3: 100 pins, 21 selected nets match')
+print('Rev 0.7 U3: 100 pins, 21 selected nets match')
 
 def deadtime(mhz, prescalers):
     # RM0440 Table 237 / RM0364 Table 85. Compare the closest valid 9-bit values.

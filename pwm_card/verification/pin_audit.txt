@@ -1,0 +1,5 @@
+PASS 53 U/Y devices, 658 pins including NC and exposed pads
+PASS TP1..18 vs actual TX.1 RX.1 RX.2
+PASS GPIO control and EXTI2/4/12. Poll latched FLT inputs, EXTI0/1 shared.
+PASS U3 100 pads, 36 distinct used signals
+PASS ST LQFP100 positions, OSC_IN, 18 AF incl. SWD/SWO, 15 Zephyr pinctrl mappings

@@ -2,13 +2,13 @@
 <export version="E">
   <design>
     <source>/home/kurimoto/workspace/pscontrol/pscont_backplane_system/pwm_card/pwm6.kicad_sch</source>
-    <date>2026-12-12T19:04:23</date>
+    <date>2026-12-12T22:01:27</date>
     <tool>Eeschema 10.0.4-10.0.4~ubuntu22.04.1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>PWM6  /  Interface map</title>
         <company>PSCONT  /  PWM6   -   BENCH REVIEW</company>
-        <rev>0.6</rev>
+        <rev>0.7</rev>
         <date>2026-12-12</date>
         <source>pwm6.kicad_sch</source>
         <comment number="1" value=""/>
@@ -26,7 +26,7 @@
       <title_block>
         <title>DC input and converters</title>
         <company>PSCONT  /  PWM6   -   BENCH REVIEW</company>
-        <rev>0.6</rev>
+        <rev>0.7</rev>
         <date>2026-12-12</date>
         <source>power.kicad_sch</source>
         <comment number="1" value=""/>
@@ -44,7 +44,7 @@
       <title_block>
         <title>STM32G474VBT6   /   LQFP100</title>
         <company>PSCONT  /  PWM6   -   BENCH REVIEW</company>
-        <rev>0.6</rev>
+        <rev>0.7</rev>
         <date>2026-12-12</date>
         <source>controller.kicad_sch</source>
         <comment number="1" value=""/>
@@ -62,7 +62,7 @@
       <title_block>
         <title>Card connector and serial link</title>
         <company>PSCONT  /  PWM6   -   BENCH REVIEW</company>
-        <rev>0.6</rev>
+        <rev>0.7</rev>
         <date>2026-12-12</date>
         <source>backplane.kicad_sch</source>
         <comment number="1" value=""/>
@@ -80,7 +80,7 @@
       <title_block>
         <title>Mode selection and feedback</title>
         <company>PSCONT  /  PWM6   -   BENCH REVIEW</company>
-        <rev>0.6</rev>
+        <rev>0.7</rev>
         <date>2026-12-12</date>
         <source>signals.kicad_sch</source>
         <comment number="1" value=""/>
@@ -98,7 +98,7 @@
       <title_block>
         <title>Six fault latches and run memory</title>
         <company>PSCONT  /  PWM6   -   BENCH REVIEW</company>
-        <rev>0.6</rev>
+        <rev>0.7</rev>
         <date>2026-12-12</date>
         <source>latches.kicad_sch</source>
         <comment number="1" value=""/>
@@ -116,7 +116,7 @@
       <title_block>
         <title>Run gate and heartbeat</title>
         <company>PSCONT  /  PWM6   -   BENCH REVIEW</company>
-        <rev>0.6</rev>
+        <rev>0.7</rev>
         <date>2026-12-12</date>
         <source>gating.kicad_sch</source>
         <comment number="1" value=""/>
@@ -134,7 +134,7 @@
       <title_block>
         <title>Pulse distribution</title>
         <company>PSCONT  /  PWM6   -   BENCH REVIEW</company>
-        <rev>0.6</rev>
+        <rev>0.7</rev>
         <date>2026-12-12</date>
         <source>outputs.kicad_sch</source>
         <comment number="1" value=""/>
@@ -152,7 +152,7 @@
       <title_block>
         <title>HFBR-1522ETZ   /   CH 1 - 3</title>
         <company>PSCONT  /  PWM6   -   BENCH REVIEW</company>
-        <rev>0.6</rev>
+        <rev>0.7</rev>
         <date>2026-12-12</date>
         <source>tx1.kicad_sch</source>
         <comment number="1" value=""/>
@@ -170,7 +170,7 @@
       <title_block>
         <title>HFBR-1522ETZ   /   CH 4 - 6</title>
         <company>PSCONT  /  PWM6   -   BENCH REVIEW</company>
-        <rev>0.6</rev>
+        <rev>0.7</rev>
         <date>2026-12-12</date>
         <source>tx2.kicad_sch</source>
         <comment number="1" value=""/>
@@ -188,7 +188,7 @@
       <title_block>
         <title>HFBR-2522ETZ   /   optical feedback</title>
         <company>PSCONT  /  PWM6   -   BENCH REVIEW</company>
-        <rev>0.6</rev>
+        <rev>0.7</rev>
         <date>2026-12-12</date>
         <source>rx.kicad_sch</source>
         <comment number="1" value=""/>
@@ -206,7 +206,7 @@
       <title_block>
         <title>HILS   /   prototype header</title>
         <company>PSCONT  /  PWM6   -   BENCH REVIEW</company>
-        <rev>0.6</rev>
+        <rev>0.7</rev>
         <date>2026-12-12</date>
         <source>hils.kicad_sch</source>
         <comment number="1" value=""/>
@@ -224,7 +224,7 @@
       <title_block>
         <title>12 MHz clock synchronizer</title>
         <company>PSCONT  /  PWM6   -   BENCH REVIEW</company>
-        <rev>0.6</rev>
+        <rev>0.7</rev>
         <date>2026-12-12</date>
         <source>clock.kicad_sch</source>
         <comment number="1" value=""/>
@@ -3893,6 +3893,75 @@
         </unit>
       </units>
     </comp>
+    <comp ref="TP1">
+      <value>5002</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5002</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5002" description=""/>
+      <property name="MPN" value="5002"/>
+      <property name="Sheetname" value="09   HFBR-1522ETZ   /   CH 1 - 3"/>
+      <property name="Sheetfile" value="tx1.kicad_sch"/>
+      <sheetpath names="/09   HFBR-1522ETZ   /   CH 1 - 3/" tstamps="/ebc5b2aa-f0d0-5d70-92c9-77d8de463a49/"/>
+      <tstamps>ce5d5770-d408-5930-878d-675390a6a66d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP4">
+      <value>5002</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5002</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5002" description=""/>
+      <property name="MPN" value="5002"/>
+      <property name="Sheetname" value="09   HFBR-1522ETZ   /   CH 1 - 3"/>
+      <property name="Sheetfile" value="tx1.kicad_sch"/>
+      <sheetpath names="/09   HFBR-1522ETZ   /   CH 1 - 3/" tstamps="/ebc5b2aa-f0d0-5d70-92c9-77d8de463a49/"/>
+      <tstamps>6b1a8c38-f7c9-5dd6-bd51-2684a0c6306b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP7">
+      <value>5002</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5002</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5002" description=""/>
+      <property name="MPN" value="5002"/>
+      <property name="Sheetname" value="09   HFBR-1522ETZ   /   CH 1 - 3"/>
+      <property name="Sheetfile" value="tx1.kicad_sch"/>
+      <sheetpath names="/09   HFBR-1522ETZ   /   CH 1 - 3/" tstamps="/ebc5b2aa-f0d0-5d70-92c9-77d8de463a49/"/>
+      <tstamps>9782a23e-e6e5-507c-8d98-8c38780d67be</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="U28">
       <value>SN75451BDR</value>
       <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
@@ -4571,6 +4640,75 @@
         </unit>
       </units>
     </comp>
+    <comp ref="TP10">
+      <value>5002</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5002</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5002" description=""/>
+      <property name="MPN" value="5002"/>
+      <property name="Sheetname" value="10   HFBR-1522ETZ   /   CH 4 - 6"/>
+      <property name="Sheetfile" value="tx2.kicad_sch"/>
+      <sheetpath names="/10   HFBR-1522ETZ   /   CH 4 - 6/" tstamps="/9e3cab8e-82e2-53ba-aded-8b29fedbd0e0/"/>
+      <tstamps>ba5f8cfc-3e77-5d0c-bf09-eb3a276e2e56</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP13">
+      <value>5002</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5002</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5002" description=""/>
+      <property name="MPN" value="5002"/>
+      <property name="Sheetname" value="10   HFBR-1522ETZ   /   CH 4 - 6"/>
+      <property name="Sheetfile" value="tx2.kicad_sch"/>
+      <sheetpath names="/10   HFBR-1522ETZ   /   CH 4 - 6/" tstamps="/9e3cab8e-82e2-53ba-aded-8b29fedbd0e0/"/>
+      <tstamps>4ab3134d-7c79-5af0-9aa3-6e665c25601b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP16">
+      <value>5002</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5002</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5002" description=""/>
+      <property name="MPN" value="5002"/>
+      <property name="Sheetname" value="10   HFBR-1522ETZ   /   CH 4 - 6"/>
+      <property name="Sheetfile" value="tx2.kicad_sch"/>
+      <sheetpath names="/10   HFBR-1522ETZ   /   CH 4 - 6/" tstamps="/9e3cab8e-82e2-53ba-aded-8b29fedbd0e0/"/>
+      <tstamps>9dcb5651-890b-58e4-8bb5-c89b7a1bb2e6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="U34">
       <value>SN75451BDR</value>
       <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
@@ -4909,6 +5047,282 @@
           <pins>
             <pin num="1"/>
             <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP2">
+      <value>5002</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5002</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5002" description=""/>
+      <property name="MPN" value="5002"/>
+      <property name="Sheetname" value="11   HFBR-2522ETZ   /   optical feedback"/>
+      <property name="Sheetfile" value="rx.kicad_sch"/>
+      <sheetpath names="/11   HFBR-2522ETZ   /   optical feedback/" tstamps="/82fbda9b-9b76-5af5-8085-e9311f1a930c/"/>
+      <tstamps>c50f6a84-464c-51af-983b-ebf8488f734a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP3">
+      <value>5001</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5001</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5001" description=""/>
+      <property name="MPN" value="5001"/>
+      <property name="Sheetname" value="11   HFBR-2522ETZ   /   optical feedback"/>
+      <property name="Sheetfile" value="rx.kicad_sch"/>
+      <sheetpath names="/11   HFBR-2522ETZ   /   optical feedback/" tstamps="/82fbda9b-9b76-5af5-8085-e9311f1a930c/"/>
+      <tstamps>530e329b-4e01-540e-acbc-3073441ee90c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP5">
+      <value>5002</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5002</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5002" description=""/>
+      <property name="MPN" value="5002"/>
+      <property name="Sheetname" value="11   HFBR-2522ETZ   /   optical feedback"/>
+      <property name="Sheetfile" value="rx.kicad_sch"/>
+      <sheetpath names="/11   HFBR-2522ETZ   /   optical feedback/" tstamps="/82fbda9b-9b76-5af5-8085-e9311f1a930c/"/>
+      <tstamps>7920ff7f-eefc-541e-b146-f6696ac4d9af</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP6">
+      <value>5001</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5001</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5001" description=""/>
+      <property name="MPN" value="5001"/>
+      <property name="Sheetname" value="11   HFBR-2522ETZ   /   optical feedback"/>
+      <property name="Sheetfile" value="rx.kicad_sch"/>
+      <sheetpath names="/11   HFBR-2522ETZ   /   optical feedback/" tstamps="/82fbda9b-9b76-5af5-8085-e9311f1a930c/"/>
+      <tstamps>a1268421-41dc-52b3-98b3-3fb5cf2f3441</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP8">
+      <value>5002</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5002</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5002" description=""/>
+      <property name="MPN" value="5002"/>
+      <property name="Sheetname" value="11   HFBR-2522ETZ   /   optical feedback"/>
+      <property name="Sheetfile" value="rx.kicad_sch"/>
+      <sheetpath names="/11   HFBR-2522ETZ   /   optical feedback/" tstamps="/82fbda9b-9b76-5af5-8085-e9311f1a930c/"/>
+      <tstamps>f38b3589-7e05-5add-835f-257b6def8555</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP9">
+      <value>5001</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5001</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5001" description=""/>
+      <property name="MPN" value="5001"/>
+      <property name="Sheetname" value="11   HFBR-2522ETZ   /   optical feedback"/>
+      <property name="Sheetfile" value="rx.kicad_sch"/>
+      <sheetpath names="/11   HFBR-2522ETZ   /   optical feedback/" tstamps="/82fbda9b-9b76-5af5-8085-e9311f1a930c/"/>
+      <tstamps>631a9385-91e5-5b24-8f4b-c4830df9afca</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP11">
+      <value>5002</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5002</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5002" description=""/>
+      <property name="MPN" value="5002"/>
+      <property name="Sheetname" value="11   HFBR-2522ETZ   /   optical feedback"/>
+      <property name="Sheetfile" value="rx.kicad_sch"/>
+      <sheetpath names="/11   HFBR-2522ETZ   /   optical feedback/" tstamps="/82fbda9b-9b76-5af5-8085-e9311f1a930c/"/>
+      <tstamps>f5375aa5-b005-55e6-a961-4183667d2985</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP12">
+      <value>5001</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5001</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5001" description=""/>
+      <property name="MPN" value="5001"/>
+      <property name="Sheetname" value="11   HFBR-2522ETZ   /   optical feedback"/>
+      <property name="Sheetfile" value="rx.kicad_sch"/>
+      <sheetpath names="/11   HFBR-2522ETZ   /   optical feedback/" tstamps="/82fbda9b-9b76-5af5-8085-e9311f1a930c/"/>
+      <tstamps>03f94271-e740-5c9d-96e0-46a559b46506</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP14">
+      <value>5002</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5002</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5002" description=""/>
+      <property name="MPN" value="5002"/>
+      <property name="Sheetname" value="11   HFBR-2522ETZ   /   optical feedback"/>
+      <property name="Sheetfile" value="rx.kicad_sch"/>
+      <sheetpath names="/11   HFBR-2522ETZ   /   optical feedback/" tstamps="/82fbda9b-9b76-5af5-8085-e9311f1a930c/"/>
+      <tstamps>ca14bc24-2967-5c42-930b-80d6d741eb93</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP15">
+      <value>5001</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5001</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5001" description=""/>
+      <property name="MPN" value="5001"/>
+      <property name="Sheetname" value="11   HFBR-2522ETZ   /   optical feedback"/>
+      <property name="Sheetfile" value="rx.kicad_sch"/>
+      <sheetpath names="/11   HFBR-2522ETZ   /   optical feedback/" tstamps="/82fbda9b-9b76-5af5-8085-e9311f1a930c/"/>
+      <tstamps>a0256aa9-4050-5461-9c38-9ccc1692c206</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP17">
+      <value>5002</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5002</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5002" description=""/>
+      <property name="MPN" value="5002"/>
+      <property name="Sheetname" value="11   HFBR-2522ETZ   /   optical feedback"/>
+      <property name="Sheetfile" value="rx.kicad_sch"/>
+      <sheetpath names="/11   HFBR-2522ETZ   /   optical feedback/" tstamps="/82fbda9b-9b76-5af5-8085-e9311f1a930c/"/>
+      <tstamps>3bf57f58-2c2b-59b9-8b24-5399804b6be9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP18">
+      <value>5001</value>
+      <footprint>PWM:Keystone_5001_5002</footprint>
+      <fields>
+        <field name="MPN">5001</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PWM" part="Keystone_5001" description=""/>
+      <property name="MPN" value="5001"/>
+      <property name="Sheetname" value="11   HFBR-2522ETZ   /   optical feedback"/>
+      <property name="Sheetfile" value="rx.kicad_sch"/>
+      <sheetpath names="/11   HFBR-2522ETZ   /   optical feedback/" tstamps="/82fbda9b-9b76-5af5-8085-e9311f1a930c/"/>
+      <tstamps>307f15d3-9526-531a-ae7c-fb925ae4a134</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
           </pins>
         </unit>
       </units>
@@ -6722,6 +7136,32 @@
         <pin num="8" name="TAB" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="PWM" part="Keystone_5001">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">5001</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="MPN">5001</field>
+      </fields>
+      <pins>
+        <pin num="1" name="TP" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PWM" part="Keystone_5002">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">5002</field>
+        <field name="Footprint">PWM:Keystone_5001_5002</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="MPN">5002</field>
+      </fields>
+      <pins>
+        <pin num="1" name="TP" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="PWM" part="LTST_C190KGKT">
       <fields>
         <field name="Reference">D</field>
@@ -7340,6 +7780,7 @@
       <node ref="R35" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R36" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R37" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="TP1" pin="1" pinfunction="TP_1" pintype="passive"/>
       <node ref="U28" pin="3" pinfunction="1Y_3" pintype="passive"/>
       <node ref="U28" pin="5" pinfunction="2Y_5" pintype="passive"/>
       <node ref="U29" pin="1" pinfunction="A_1" pintype="passive"/>
@@ -7349,6 +7790,7 @@
       <node ref="R40" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R41" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R42" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="TP4" pin="1" pinfunction="TP_1" pintype="passive"/>
       <node ref="U30" pin="3" pinfunction="1Y_3" pintype="passive"/>
       <node ref="U30" pin="5" pinfunction="2Y_5" pintype="passive"/>
       <node ref="U31" pin="1" pinfunction="A_1" pintype="passive"/>
@@ -7358,6 +7800,7 @@
       <node ref="R45" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R46" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R47" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="TP7" pin="1" pinfunction="TP_1" pintype="passive"/>
       <node ref="U32" pin="3" pinfunction="1Y_3" pintype="passive"/>
       <node ref="U32" pin="5" pinfunction="2Y_5" pintype="passive"/>
       <node ref="U33" pin="1" pinfunction="A_1" pintype="passive"/>
@@ -7367,6 +7810,7 @@
       <node ref="R50" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R51" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R52" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="TP10" pin="1" pinfunction="TP_1" pintype="passive"/>
       <node ref="U34" pin="3" pinfunction="1Y_3" pintype="passive"/>
       <node ref="U34" pin="5" pinfunction="2Y_5" pintype="passive"/>
       <node ref="U35" pin="1" pinfunction="A_1" pintype="passive"/>
@@ -7376,6 +7820,7 @@
       <node ref="R55" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R56" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R57" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="TP13" pin="1" pinfunction="TP_1" pintype="passive"/>
       <node ref="U36" pin="3" pinfunction="1Y_3" pintype="passive"/>
       <node ref="U36" pin="5" pinfunction="2Y_5" pintype="passive"/>
       <node ref="U37" pin="1" pinfunction="A_1" pintype="passive"/>
@@ -7385,6 +7830,7 @@
       <node ref="R60" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R61" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R62" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="TP16" pin="1" pinfunction="TP_1" pintype="passive"/>
       <node ref="U38" pin="3" pinfunction="1Y_3" pintype="passive"/>
       <node ref="U38" pin="5" pinfunction="2Y_5" pintype="passive"/>
       <node ref="U39" pin="1" pinfunction="A_1" pintype="passive"/>
@@ -7843,6 +8289,12 @@
       <node ref="R78" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R8" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R9" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="TP12" pin="1" pinfunction="TP_1" pintype="passive"/>
+      <node ref="TP15" pin="1" pinfunction="TP_1" pintype="passive"/>
+      <node ref="TP18" pin="1" pinfunction="TP_1" pintype="passive"/>
+      <node ref="TP3" pin="1" pinfunction="TP_1" pintype="passive"/>
+      <node ref="TP6" pin="1" pinfunction="TP_1" pintype="passive"/>
+      <node ref="TP9" pin="1" pinfunction="TP_1" pintype="passive"/>
       <node ref="U1" pin="2" pinfunction="GND_2" pintype="power_in"/>
       <node ref="U10" pin="13" pinfunction="4B_13" pintype="input"/>
       <node ref="U10" pin="14" pinfunction="4A_14" pintype="input"/>
@@ -8608,31 +9060,37 @@
       <node ref="J1" pin="a9" pinfunction="A9_a9" pintype="passive"/>
     </net>
     <net code="192" name="VO1" class="Default">
+      <node ref="TP2" pin="1" pinfunction="TP_1" pintype="passive"/>
       <node ref="U40" pin="1" pinfunction="VO_1" pintype="output"/>
       <node ref="U40" pin="4" pinfunction="RL_4" pintype="passive"/>
       <node ref="U46" pin="1" pinfunction="1A_1" pintype="input"/>
     </net>
     <net code="193" name="VO2" class="Default">
+      <node ref="TP5" pin="1" pinfunction="TP_1" pintype="passive"/>
       <node ref="U41" pin="1" pinfunction="VO_1" pintype="output"/>
       <node ref="U41" pin="4" pinfunction="RL_4" pintype="passive"/>
       <node ref="U46" pin="3" pinfunction="2A_3" pintype="input"/>
     </net>
     <net code="194" name="VO3" class="Default">
+      <node ref="TP8" pin="1" pinfunction="TP_1" pintype="passive"/>
       <node ref="U42" pin="1" pinfunction="VO_1" pintype="output"/>
       <node ref="U42" pin="4" pinfunction="RL_4" pintype="passive"/>
       <node ref="U46" pin="5" pinfunction="3A_5" pintype="input"/>
     </net>
     <net code="195" name="VO4" class="Default">
+      <node ref="TP11" pin="1" pinfunction="TP_1" pintype="passive"/>
       <node ref="U43" pin="1" pinfunction="VO_1" pintype="output"/>
       <node ref="U43" pin="4" pinfunction="RL_4" pintype="passive"/>
       <node ref="U46" pin="9" pinfunction="4A_9" pintype="input"/>
     </net>
     <net code="196" name="VO5" class="Default">
+      <node ref="TP14" pin="1" pinfunction="TP_1" pintype="passive"/>
       <node ref="U44" pin="1" pinfunction="VO_1" pintype="output"/>
       <node ref="U44" pin="4" pinfunction="RL_4" pintype="passive"/>
       <node ref="U46" pin="11" pinfunction="5A_11" pintype="input"/>
     </net>
     <net code="197" name="VO6" class="Default">
+      <node ref="TP17" pin="1" pinfunction="TP_1" pintype="passive"/>
       <node ref="U45" pin="1" pinfunction="VO_1" pintype="output"/>
       <node ref="U45" pin="4" pinfunction="RL_4" pintype="passive"/>
       <node ref="U46" pin="13" pinfunction="6A_13" pintype="input"/>

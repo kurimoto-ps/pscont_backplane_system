@@ -1,4 +1,4 @@
-"""Draw the single-sheet PWM6 Rev. 0.6 enable diagram. Run with python3 and PyGObject."""
+"""Draw the single-sheet PWM6 Rev. 0.7 enable diagram. Run with python3 and PyGObject."""
 from pathlib import Path
 import cairo,gi,math
 gi.require_version('Pango','1.0')
@@ -6,7 +6,7 @@ gi.require_version('PangoCairo','1.0')
 from gi.repository import Pango,PangoCairo
 repo=Path(__file__).resolve().parents[1]
 s=cairo.PDFSurface(str(repo/'PWM6_enable.pdf'),1190.55,841.89)
-s.set_metadata(cairo.PDF_METADATA_TITLE,'PWM6　運転許可の条件　Rev. 0.6')
+s.set_metadata(cairo.PDF_METADATA_TITLE,'PWM6　運転許可の条件　Rev. 0.7')
 c=cairo.Context(s)
 c.scale(1190.55/1400,1190.55/1400)
 ink='16354A'; green='006C65'; soft='E7F5F1'; gray='466273'; white='FFFFFF'
@@ -48,7 +48,7 @@ def block(x,y,w,h,t,sub,bg=ink):
     text(x,y+h/2+17,w,sub,16,white)
 box(0,0,1400,990,white);box(0,0,1400,9,green)
 text(44,50,1120,'PWM出力を許可する条件',32,ink,True,False)
-text(1120,50,238,'PWM6    /    Rev. 0.6',18,gray,True)
+text(1120,50,238,'PWM6    /    Rev. 0.7',18,gray,True)
 text(45,88,1290,'上から順に確認する。カード内の条件かマスターの許可が一つでも外れると、このカードの6チャンネルすべての出力を禁止する。',19,ink,False,False)
 caption(44,122,'01    カード内の条件　　4項目すべてが必要')
 card(44,338,'運転モードを選択','実機　J3の1–2番を短絡','試験　J3の2–3番を短絡し、HILS準備完了','MODE_OK     図05')

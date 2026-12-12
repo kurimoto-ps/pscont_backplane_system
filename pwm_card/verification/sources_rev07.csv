@@ -1,0 +1,7 @@
+﻿資料,URL,SHA256
+st.xml,https://raw.githubusercontent.com/STMicroelectronics/STM32_open_pin_data/master/mcu/STM32G474V(B-C-E)Tx.xml,e5f0a3786805bed8f00baf27e1cd4f8f1a51ee5bad44493c79c142fa3083cc90
+gpio.xml,https://raw.githubusercontent.com/STMicroelectronics/STM32_open_pin_data/master/mcu/IP/GPIO-STM32G47x_gpio_v1_0_Modes.xml,9e1cb7917a51c1f1dd5b8b143d4f1ca31af1146694e0137064f6e731157c4c0c
+ze.dtsi,https://raw.githubusercontent.com/zephyrproject-rtos/hal_stm32/main/dts/st/g4/stm32g474v(b-c-e)tx-pinctrl.dtsi,40c82d3799859ae97e6fe9ae06394cd9b7e19f88360175d6c0a4a7fd53027213
+Keystone 5000-5004,https://www.keyelco.com/product-pdf.cfm?p=1309,Web参照
+TSR 1 p.4,https://www.tracopower.com/products/tsr1.pdf#page=4,Web参照
+TSR 2 p.4,https://www.tracopower.com/sites/default/files/products/datasheets/tsr2_datasheet.pdf#page=4,Web参照
