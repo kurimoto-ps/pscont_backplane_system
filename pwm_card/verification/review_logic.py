@@ -104,14 +104,25 @@ for state in product([False,True],repeat=16):
     count+=1
 print('PASS: feedback and mode selection',count,'states')
 count=0
-for state in product([False,True],repeat=13):
+seq('U53','Net-(U53-SENSE) GND 3V3 3V3 Net-(U53-CT) P5_OK')
+seq('U54','P5_OK WD_OK GND WD_PWR 3V3')
+seq('C88','Net-(U53-CT) GND')
+seq('C89','3V3 GND')
+seq('C90','3V3 GND')
+seq('R79','5V Net-(U53-SENSE)')
+seq('R80','GND Net-(U53-SENSE)')
+seq('R81','P5_OK 3V3')
+def power_gate(n):
+    t=nets['U54']
+    put(n,t[4],n[t[1]] and n[t[2]])
+for state in product([False,True],repeat=14):
     ready,wd,permit,armed,real,ref_ok,lock_ok=state[:7]
-    ok=state[7:]
-    n=dict(READY=ready,WD_OK=wd,REF_OK=ref_ok,LOCK_OK=lock_ok,PERMIT_N=not permit,ARMED=armed,REAL_VALID=real,
+    ok=state[7:13];power=state[13]
+    n=dict(P5_OK=power,READY=ready,WD_OK=wd,REF_OK=ref_ok,LOCK_OK=lock_ok,PERMIT_N=not permit,ARMED=armed,REAL_VALID=real,
            RX_RDY_N=True,TEST=False,REAL=real,GND=False)
     bits(n,'OK',ok)
-    gates(n,22,[3,2]);gates(n,18);gates(n,19,[0,1,2]);inv(n,8);gates(n,19,[3]);gates(n,22,[0,1])
-    local=ready and wd and ref_ok and lock_ok and all(ok)
+    power_gate(n);gates(n,22,[3,2]);gates(n,18);gates(n,19,[0,1,2]);inv(n,8);gates(n,19,[3]);gates(n,22,[0,1])
+    local=power and ready and wd and ref_ok and lock_ok and all(ok)
     run=local and permit and armed
     assert n['SLOT_OK_N']==(not local) and n['ARM_EN']==(local and permit)
     assert n['RUN']==run and n['OPT_EN']==(run and real)
@@ -147,8 +158,8 @@ for row in csv.DictReader(open('BOM.csv',encoding='utf-8-sig')):
         if ref=='J3 shunt':continue
         assert ref not in listed
         listed[ref]=(row['MPN'],row['フットプリント候補'])
-assert actual==listed and len(listed)==247
-print('PASS: schematic vs BOM MPN, footprint and quantity for 247 parts; J3 shunt separate')
+assert actual==listed and len(listed)==255
+print('PASS: schematic vs BOM MPN, footprint and quantity for 255 parts; J3 shunt separate')
 
 with open('../backplane_board/slot_links.csv',encoding='utf-8-sig') as f:
     links=list(csv.DictReader(f))
@@ -168,7 +179,7 @@ seq('U51','NC NC GND NC Net-(U51-XA) Net-(U51-XB) NC 3V3 3V3 NC NC GND CLK_SDA C
 seq('U52','1V8 NC GND 3V3 NC 3V3 GND')
 seq('Y1','3V3 GND Net-(Y1-OUT) 3V3')
 expect('U3',{12:'HSE12',65:'CLK_SCL',66:'CLK_SDA'})
-seq('U22','ARMED ARM_EN RUN RUN REAL_VALID OPT_EN GND WD_SYNC WD_OK Net-(U22-3B) Net-(U22-3B) REF_OK LOCK_OK 3V3')
+seq('U22','ARMED ARM_EN RUN RUN REAL_VALID OPT_EN GND WD_SYNC WD_PWR Net-(U22-3B) Net-(U22-3B) REF_OK LOCK_OK 3V3')
 expect('U19',{5:'WD_SYNC'})
 for i,ns in enumerate(['REFCLK Net-(C70-~-Pad1)','Net-(Y1-OUT) Net-(C72-~-Pad1)','Net-(C72-~-Pad1) Net-(C73-~-Pad2)','CLK_SCL 3V3','CLK_SDA 3V3','Net-(U51-OUT0) HSE12','REF_OK GND','LOCK_OK GND'],71):
     seq(f'R{i}',ns)
@@ -187,3 +198,40 @@ assert q[44:]==[('45',0,0,5.3,5.3)]+[('',x,y,1.25,1.25) for x in (-1.8,0,1.8) fo
 assert pattern('ECS_3225MV')==[(str(i),x,y,1.4,1.2) for i,(x,y) in enumerate([(-1.1,.8),(1.1,.8),(1.1,-.8),(-1.1,-.8)],1)]
 assert pattern('TI_DRV0006A')==[(str(i),x,y,.45,.3) for i,(x,y) in enumerate([(-.975,-.65),(-.975,0),(-.975,.65),(.975,.65),(.975,0),(.975,-.65)],1)]+[('7',0,0,1,1.6),('',0,-.45,1,.7),('',0,.45,1,.7)]
 print('PASS: U51/U52/Y1 pad numbers, XY, dimensions and exposed-pad paste windows')
+
+# Sequence model. The asynchronous clear dominates CLK. Assumes ideal supplies,
+# a detected undervoltage, all other conditions good and no setup/hold violations.
+for real in (False,True):
+    armed=False
+    last=False
+    for power,clk,want in [(True,False,False),(True,True,True),(False,True,False),
+                           (True,True,False),(True,False,False),(True,True,True)]:
+        n=dict(P5_OK=power,WD_OK=True,READY=True,REF_OK=True,LOCK_OK=True,
+               PERMIT_N=False,REAL_VALID=real,RX_RDY_N=True,TEST=not real,REAL=real,GND=False)
+        bits(n,'OK',[True]*6)
+        power_gate(n);gates(n,22,[3,2]);gates(n,18);gates(n,19,[0,1,2]);inv(n,8);gates(n,19,[3])
+        if not n[nets['U20'][6]]:armed=False
+        elif clk and not last:armed=True
+        last=clk
+        n['ARMED']=armed
+        gates(n,22,[0,1])
+        assert n['RUN']==want and n['OPT_EN']==(want and real) and n['SLOT_OK_N']!=power
+print('PASS: detected 5 V loss clears U20; no restart with ARM_CLK held high, both modes')
+for part,pads in {
+    'TI_DSE0006A':[(-.55,-.5,.8,.25),(-.6,0,.7,.25),(-.6,.5,.7,.25),(.6,.5,.7,.25),(.6,0,.7,.25),(.6,-.5,.7,.25)],
+    'TI_DBV0005A':[(-1.3,-.95,1.1,.6),(-1.3,0,1.1,.6),(-1.3,.95,1.1,.6),(1.3,.95,1.1,.6),(1.3,-.95,1.1,.6)]
+}.items():
+    source=Path('PWM.pretty',part+'.kicad_mod').read_text()
+    lines=[l for l in source.splitlines() if l.startswith('(pad ')]
+    assert len(lines)==len(pads)
+    for i,(line,xywh) in enumerate(zip(lines,pads),1):
+        assert line.startswith(f'(pad "{i}" smd roundrect')
+        assert '(layers "F.Cu" "F.Paste" "F.Mask")' in line
+        assert '(solder_mask_margin 0.05)' in line
+        assert tuple(map(float,re.findall(r'[-.0-9]+',line.split('(at ')[1].split('(layers')[0])))==xywh
+print('PASS U53/U54 pad numbering, XY, dimensions, paste and mask')
+for sense in (1.15,1.157):
+    d=.001+25e-6*45
+    thresholds=[sense*(1+.01*k)*(1+47*(1+d*k)/(14.7*(1-d*k)))+.0047*(1+d*k)*k for k in (-1,0,1)]
+    assert min(thresholds)>4.75 and max(thresholds)<4.93
+    print('5V estimated Vmin, nominal, Vmax at resistor temperatures 0..70 C:',*[round(x,5) for x in thresholds])

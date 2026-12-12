@@ -1,6 +1,6 @@
-# 6 CH PWMカード　Rev. 0.7
+# 6 CH PWMカード　Rev. 0.8
 
-[Zephyr開発者向け仕様書](Zephyr.md) ｜ [Y1分圧・U1/U2の高さ・TP一覧・端子照合](verification/review07.md) ｜ [U3端子表](verification/u3.csv) ｜ [全IC端子表](verification/ic_pins.csv)
+[Zephyr開発者向け仕様書](Zephyr.md) ｜ [5 V監視と光送信器の端子](verification/review08.md) ｜ [Y1分圧・U1/U2の高さ・TP一覧・端子照合](verification/review07.md) ｜ [U3端子表](verification/u3.csv) ｜ [全IC端子表](verification/ic_pins.csv)
 
 **[PWM出力の許可条件を1枚で見る（PDF）](PWM6_enable.pdf)** · [画像](PWM6_enable.png)
 
@@ -8,7 +8,7 @@
 
 試作前の回路案。5 V低下・復帰時の誤発光防止、4 W枠と上流保護、A/B間のハード停止、光路の余裕は未解決。実ゲート接続・製造は未承認。
 
-[KiCad 10](pwm6.kicad_pro) · [回路図 PDF](pwm6.pdf) · [部品表](BOM.csv) · [マイコン選定](verification/mcu_selection.md) · [両社在庫](verification/inventory_rev07.csv) · [検証範囲](verification/review.md) · [作業メモ](work_notes/README.md)
+[KiCad 10](pwm6.kicad_pro) · [回路図 PDF](pwm6.pdf) · [部品表](BOM.csv) · [マイコン選定](verification/mcu_selection.md) · [両社在庫](verification/inventory_rev08.csv) · [検証範囲](verification/review.md) · [作業メモ](work_notes/README.md)
 
 STM32G474VBT6（LQFP100、Flash 128 KB）のHRTIMで6本のゲート指令を生成する。試験は模擬負荷で行う。J1の12 VをF1経由で受け、U1が3.3 Vのロジック、U2が5 Vの光入出力を給電する。
 
@@ -23,9 +23,9 @@ STM32G474VBT6（LQFP100、Flash 128 KB）のHRTIMで6本のゲート指令を生
 
 J1からの12 VをU1とU2に並列に供給する。U1の3.3 Vでマイコンと運転許可回路が動き続け、U2の5 Vだけが低下する場合を想定した。例えばU2の停止や5 V側の過負荷で起こり得る。実際に故障を観測したわけではない。
 
-CH1では受信器U40の3番と内蔵プルアップが5 V系で、1番VOは正常受光時にLとなる。電源が規格外になるとVOの値は保証されない。仮にLのままなら3.3 V動作のU46は正常と解釈する。全CHが正常と判定され、ほかの許可も残れば、U20の運転許可の記憶が解除されず、5 V復帰時に新たな始動操作なしで光送信が再開するおそれがある。完全に5 Vがなくなった状態で発光を続けるという意味ではない。
+光受信器は受光中にLを出力するため、受信器が無給電になったときのLと正常応答を区別できない。U53は3.3 Vで動作し、独立に5 Vの低下を監視する。検出するとP5_OKがLになり、U54→U22→U19を通ってU20の6番がLになり運転許可の記憶を消す。マスターにも異常を通知する。実機・HILSの両方に適用する。電圧復帰後も新たな始動操作が必要。
 
-試作前に検討するのは、5 V低下を独立に検出してU20の6番（ARM_EN）をLにし、復電だけでは再許可されないようにする回路。実装後は模擬負荷で5 Vの低下中・復帰中の光出力と許可の解除を測る。現版にこの監視回路はない。
+公称検出電圧4.827 V、復帰待ち約10.7 ms。短い低下の見逃しや電源公差による起動不可を含む[試験条件と計算](verification/review08.md)を参照。HFBR-1522ETZの3・4番はメーカー端子図に従いGND、固定脚5・8番は独立ランドとする。
 
 ## 加速器への同期（回路図04・13・03・07・06）
 
@@ -48,7 +48,7 @@ CH1では受信器U40の3番と内蔵プルアップが5 V系で、1番VOは正�
 
 光モードではRUNを共通条件として別々のAND回路で光とHILSを駆動する。HILSモードでは光送信を禁止し、LVDS入力で各CHの応答を模擬する。J4のPWMはLowでON、応答とREADYはLowで正常。実際の光路は模擬できない。
 
-## Rev. 0.7の照合
+## Rev. 0.8の照合
 
 J2は4番SWDIO、6番SWCLK、8番SWO、12番NRST、13番PC11受信、14番PC10送信。5・7番GND。1・2・9・10・11番は未接続。SWOとUART4はファーム設定が必要。JTAGには非対応。
 

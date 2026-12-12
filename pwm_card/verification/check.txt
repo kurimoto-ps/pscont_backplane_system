@@ -1,12 +1,16 @@
-247 parts, 1128 pins incl. NC, 199 connected nets
+255 parts, 1151 pins incl. NC, 203 connected nets
 PASS: pad number sets, J1 vs fixture, PWM / SPI / REFCLK / SYNC, 14 LVDS terminations, fault latches, optical signal pins
 PASS: three revised pinouts, U3 supplies, 116 local pad positions / sizes / layers
-344 flags 151 signal names 0 xref differences
+346 flags 152 signal names 0 xref differences
 PASS: rails, C1..69, J2/3/4/5, LVDS enables, 6 TX/RX stages, latch D/PRE and inhibit nets
 PASS: feedback and mode selection 65536 states
-PASS: steady-state inhibits, SLOT_OK_N and output polarity 524288 states
+PASS: steady-state inhibits, SLOT_OK_N and output polarity 1048576 states
 PASS: J2 14 pads and two pegs, HFBR horizontal pin pattern
-PASS: schematic vs BOM MPN, footprint and quantity for 247 parts; J3 shunt separate
+PASS: schematic vs BOM MPN, footprint and quantity for 255 parts; J3 shunt separate
 PASS: 96 pair assignments and directions vs one-master slot_links.csv
 PASS: U51, U52, Y1, C70..87, R71..78, MCU clock, I2C and hardware inhibit
 PASS: U51/U52/Y1 pad numbers, XY, dimensions and exposed-pad paste windows
+PASS: detected 5 V loss clears U20; no restart with ARM_CLK held high, both modes
+PASS U53/U54 pad numbering, XY, dimensions, paste and mask
+5V estimated Vmin, nominal, Vmax at resistor temperatures 0..70 C: 4.75847 4.82687 4.89567
+5V estimated Vmin, nominal, Vmax at resistor temperatures 0..70 C: 4.78747 4.85625 4.92544

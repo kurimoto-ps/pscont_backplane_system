@@ -1,4 +1,4 @@
-PASS 53 U/Y devices, 658 pins including NC and exposed pads
+PASS 55 U/Y devices, 669 pins including NC and exposed pads
 PASS TP1..18 vs actual TX.1 RX.1 RX.2
 PASS GPIO control and EXTI2/4/12. Poll latched FLT inputs, EXTI0/1 shared.
 PASS U3 100 pads, 36 distinct used signals

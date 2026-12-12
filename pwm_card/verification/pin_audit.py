@@ -12,6 +12,8 @@ x=ET.parse(v/'pwm6.xml')
 nets={(r,int(p)):n for r,p,n in read(v/'pins.csv') if r.startswith(('U','Y','TP'))}
 devices={c.get('ref'):c.find('libsource').get('part') for c in x.findall('components/comp') if c.get('ref')[0] in 'UY'}
 expected={
+'TPS389001DSER':'SENSE GND MR_N VDD CT RESET_N',
+'SN74LVC1G08DBVR':'A B GND Y VCC',
 'TSR_1_2433':'VIN GND VOUT',
 'TSR_2_2450':'VIN GND VOUT',
 '74LVC08APW_118':'1A 1B 1Y 2A 2B 2Y GND 3Y 3A 3B 4Y 4A 4B VCC',

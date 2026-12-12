@@ -1,4 +1,4 @@
-# PWM6 Rev. 0.7　U51の設定条件と合否判定
+# PWM6 Rev. 0.8　U51の設定条件と合否判定
 
 回路の説明と選定理由は[設計根拠書13～15ページ](../PWM6_design_review.pdf)。以下は実装時に照合する条件。設定ファイルと動作確認は未完了。アドレスは[Si5342 Rev Dマニュアル](https://www.skyworksinc.com/-/media/Skyworks/SL/documents/public/reference-manuals/Si5345-44-42-D-RM.pdf)の第17章に対応する。数値はレジスタ全体への書込値ではない。
 
