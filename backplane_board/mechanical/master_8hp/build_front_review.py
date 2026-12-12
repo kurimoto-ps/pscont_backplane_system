@@ -19,7 +19,7 @@ def line(x,y,xx,yy,c=grey,weight=.5):
 def rec(x,y,w,h,stroke=grey,fill=None,weight=.55,dashes=None):
     page.draw_rect((x*MM,y*MM,(x+w)*MM,(y+h)*MM),color=stroke,fill=fill,width=weight,dashes=dashes)
 x0,y0=31,16
-tx(10,10,'6U・8 HP　親基板前縁に光16個を直付け',15)
+tx(10,10,'6U・8 HP　親基板前縁に光17個を直付け',15)
 tx(139,10,'正面図　1:1  ／  単位 mm',10)
 rec(x0,y0,40.34,260.45,dark,None,1)
 # Opaque solids first, thin dashed mating envelopes on top.
@@ -42,16 +42,17 @@ tx(x0+12,y0+269,'40.34',11)
 tx(9,291,'印刷は「実際のサイズ」または100 %。右下のスケールを定規で確認。',9,grey)
 for y,t,c,sz in [
  (30,'部品面に沿う一列',green,14),(39,'親基板　233.35 × 160 × 1.6',dark,10),
- (55,'R1～R10　DR9300 受信',blue,12),(62,'24 bit ADC 3 ch × 3本 ＋ 16 bit ADC 戻り1本',dark,8.6),
- (73,'T1～T3　DS9300 送信',orange,12),(80,'16 bit ADC の SCLK / FS / CONVSTART',dark,9),
+ (55,'R1～R8　DR9300 受信',blue,12),(62,'24 bit ADC：SCLK・FS・DATA × 2 CH',dark,8.6),
+ (67,'16 bit ADC：DATA × 2系統',dark,8.6),
+ (76,'T1～T6　DS9300 送信',orange,12),(83,'16 bit ADC：SCLK・CONVST・CS × 2系統',dark,9),
  (91,'S1～S3　HFBR-24E6Z 受信',green,12),(98,'タイミング入力3本。S1～S3 間は16.0 mm。',dark,9),
- (117,'12.7 mm ピッチの寸法内訳',green,13),(127,'DR本体 11.0　→　本体間 1.7',dark,10),
- (135,'DR先端 9.0　→　先端間 3.7',dark,10),(143,'仮のプラグ幅 12.0　→　間隔 0.7',dark,10),
+ (117,'12.4 mm ピッチの寸法内訳',green,13),(127,'DR本体 11.0　→　本体間 1.4',dark,10),
+ (135,'DR先端 9.0　→　先端間 3.4',dark,10),(143,'仮のプラグ幅 12.0　→　間隔 0.4',dark,10),
  (157,'実線は本体、破線は仮のプラグ・操作範囲。',dark,9),
  (164,'DSの先端はDRの外形を仮置き。',dark,9),
  (171,'X中心は筐体中心。光軸と穴加工は未確定。',dark,9),
- (191,'光列の占有長　213.85 mm',green,13),
- (201,'親基板の上端から初段本体まで 8.95 mm。',dark,9),
+ (191,'光列の占有長　219.85 mm',green,13),
+ (201,'親基板の上端から初段本体まで 2.95 mm。',dark,9),
  (208,'最終段本体から下端まで 10.55 mm。',dark,9),
  (223,'対向列の最小余裕（仮の外形間）',green,12),
  (233,'PLC / F06　0.73 mm',dark,10),(241,'Ethernet / SC　0.81 mm',dark,10),
@@ -60,5 +61,5 @@ for y,t,c,sz in [
 line(103,280,153,280,dark,1)
 for x in range(103,154,10):line(x,278,x,282,dark,.8)
 tx(117,287,'50.0 mm',10)
-doc.set_metadata({'title':'6U 8 HP マスター前板　光16個直付け　実寸配置検討図'})
+doc.set_metadata({'title':'6U 8 HP マスター前板　光17個直付け　実寸配置検討図'})
 doc.subset_fonts();doc.save(folder/'master_8hp_panel_fit.pdf',garbage=4,deflate=True)

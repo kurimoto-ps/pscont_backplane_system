@@ -126,7 +126,7 @@ for r in ports:
     if kind=='F06':
         # DR9300 Rev.0, p.4. The board stands perpendicular to the panel;
         # the package width lies along panel Y, its seated height along X.
-        # Reuse the receiver outline provisionally for the three DS transmitters.
+        # Reuse the receiver outline provisionally for the six DS transmitters.
         assert (w,h)==(13.4,11)
         center_x=float(r['body_center_X_mm_review'])
         nose=float(r['nose_span_Y_mm_review'])
@@ -214,7 +214,8 @@ for a,c in itertools.combinations(ports,2):
     service.append((round(math.hypot(*gap),3),a['label'],c['label']))
 service.sort()
 optic=[r['label']+'-'+r['group'] for r in ports if r['group'] in ('F06','SC')]
-assert len(optic)==16
+assert optic==[f'R{i}-F06' for i in range(1,9)]+[f'T{i}-F06' for i in range(1,7)]+[f'S{i}-SC' for i in range(1,4)]
+assert service[0][0]>0,service[0]
 optical_bounds=[shapes[key].BoundBox for key in optic]
 row_bounds=[round(H-max(bb.ZMax for bb in optical_bounds),3),
             round(H-min(bb.ZMin for bb in optical_bounds),3)]
@@ -225,12 +226,12 @@ assert min(edge_margins)>0
 for key in optic:
     assert shapes[key].distToShape(boards['M'])[0]<1e-6
     assert shapes[key].common(boards['M']).Volume<1e-6
-watch=[('R1-F06','R2-F06'),('R10-F06','T1-F06'),('T3-F06','S1-SC'),('S1-SC','S2-SC'),
+watch=[('R1-F06','R2-F06'),('R8-F06','T1-F06'),('T6-F06','S1-SC'),('T6-F06','bracket-ethernet'),('S1-SC','S2-SC'),
        ('H-PO','bracket-upper'),('H-PI','bracket-upper'),('PCB_M','PCB_C'),('PCB_C','PCB_E')]
 clearance={a+' / '+b:round(shapes[a].distToShape(shapes[b])[0],3) for a,b in watch}
 report={'F06_housing_review_X_Y_D_mm':[13.4,11.0,15.0], 'DR9300_basis':'Delivery specification Rev.0 p.4; 11 mm width along panel Y, 13.1+0.3 seated height along X. DS transfer provisional', 'DR9300_nose_width_and_length_mm':[9.0,7.1], 'DR_row_min_body_gap_mm':round(shapes['R1-F06'].distToShape(shapes['R2-F06'])[0],2), 'selected_clearances_mm':clearance,'pcbs':rows,'removed_header_envelopes':status,'front_service_min':service[:8],'unexpected_intersections_mm3':clash,
         'route_mm_without_slack':{h:round(sum(math.dist(a,bp) for a,bp in zip(p,p[1:])),1) for h,p in paths.items()},
-        'optics_in_contact_with_parent':len(optic),'row_span_Y_mm':row_bounds,
+        'hylink_rx':8,'hylink_tx':6,'hfbr_rx':3,'optics_in_contact_with_parent':len(optic),'row_span_Y_mm':row_bounds,
         'optical_row_length_mm':round(row_bounds[1]-row_bounds[0],3),
         'optical_row_board_edge_margins_mm':edge_margins,
         'board_pairs_checked':len(list(itertools.combinations(boards,2))),'fx10_fx8c_interfaces_checked':len(mates)}

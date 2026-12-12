@@ -1,20 +1,21 @@
 ﻿interface,physical_pin,signal,endpoints,direction,basis
-M optical port,R1,ADC24_1_DRDY,R1 / C:J10-18,fiber>M>C,port ID; optical front end on M; proposed
-M optical port,R2,ADC24_1_DATA,R2 / C:J10-20,fiber>M>C,port ID; optical front end on M; proposed
-M optical port,R3,ADC24_1_SCLK,R3 / C:J10-22,fiber>M>C,port ID; optical front end on M; proposed
-M optical port,R4,ADC24_2_DRDY,R4 / C:J10-26,fiber>M>C,port ID; optical front end on M; proposed
-M optical port,R5,ADC24_2_DATA,R5 / C:J10-28,fiber>M>C,port ID; optical front end on M; proposed
-M optical port,R6,ADC24_2_SCLK,R6 / C:J10-30,fiber>M>C,port ID; optical front end on M; proposed
-M optical port,R7,ADC24_3_DRDY,R7 / C:J10-34,fiber>M>C,port ID; optical front end on M; proposed
-M optical port,R8,ADC24_3_DATA,R8 / C:J10-36,fiber>M>C,port ID; optical front end on M; proposed
-M optical port,R9,ADC24_3_SCLK,R9 / C:J10-38,fiber>M>C,port ID; optical front end on M; proposed
-M optical port,R10,ADDATA16,R10 / C:J10-44,fiber>M>C,port ID; optical front end on M; proposed
+M optical port,R1,ADC24_1_SCLK,R1 / C:J10-22 / U5-E21,fiber>M>C,proposed optical assignment; controller pin and ball checked against pin-net-mapping.csv
+M optical port,R2,ADC24_1_FS,R2 / C:J10-18 / U5-E19,fiber>M>C,proposed optical assignment; controller pin and ball checked against pin-net-mapping.csv
+M optical port,R3,ADC24_1_DATA,R3 / C:J10-20 / U5-F18,fiber>M>C,proposed optical assignment; controller pin and ball checked against pin-net-mapping.csv
+M optical port,R4,ADC24_2_SCLK,R4 / C:J10-30 / U5-F22,fiber>M>C,proposed optical assignment; controller pin and ball checked against pin-net-mapping.csv
+M optical port,R5,ADC24_2_FS,R5 / C:J10-26 / U5-G17,fiber>M>C,proposed optical assignment; controller pin and ball checked against pin-net-mapping.csv
+M optical port,R6,ADC24_2_DATA,R6 / C:J10-28 / U5-F21,fiber>M>C,proposed optical assignment; controller pin and ball checked against pin-net-mapping.csv
+M optical port,R7,ADC16_1_DATA,R7 / C:J10-44 / U5-V13,fiber>M>C,proposed optical assignment; controller pin and ball checked against pin-net-mapping.csv
+M optical port,R8,ADC16_2_DATA,R8 / C:J10-36 / U5-AB10,fiber>M>C,proposed optical assignment; controller pin and ball checked against pin-net-mapping.csv
+M optical port,T1,ADC16_1_SCLK,T1 / C:J9-58 / U5-R2,C>M>fiber,proposed optical assignment; controller pin and ball checked against pin-net-mapping.csv
+M optical port,T2,ADC16_1_CONVST,T2 / C:J9-62 / U5-AA15,C>M>fiber,proposed optical assignment; controller pin and ball checked against pin-net-mapping.csv
+M optical port,T3,ADC16_1_CS,T3 / C:J9-60 / U5-R1,C>M>fiber,proposed optical assignment; controller pin and ball checked against pin-net-mapping.csv
+M optical port,T4,ADC16_2_SCLK,T4 / C:J10-17 / U5-E22,C>M>fiber,proposed optical assignment; controller pin and ball checked against pin-net-mapping.csv
+M optical port,T5,ADC16_2_CONVST,T5 / C:J10-21 / U5-G19,C>M>fiber,proposed optical assignment; controller pin and ball checked against pin-net-mapping.csv
+M optical port,T6,ADC16_2_CS,T6 / C:J10-19 / U5-F20,C>M>fiber,proposed optical assignment; controller pin and ball checked against pin-net-mapping.csv
 M optical port,S1,S1_CLK,S1 / C:J7-75,fiber>M>C,port ID; optical front end on M; proposed
 M optical port,S2,S2_RX,S2 / C endpoint TBD,fiber>M>C,port ID; optical front end on M; proposed
 M optical port,S3,S3_RX,S3 / C endpoint TBD,fiber>M>C,port ID; optical front end on M; proposed
-M optical port,T1,ADC16_SCLK,T1 / C:J9-58,C>M>fiber,port ID; optical front end on M; proposed
-M optical port,T2,ADC16_FS,T2 / C:J9-60,C>M>fiber,port ID; optical front end on M; proposed
-M optical port,T3,ADC16_CONVSTART,T3 / C:J9-62,C>M>fiber,port ID; optical front end on M; proposed
 XETH,1,GND,logic GND,return,proposed
 XETH,2,REF_CLK,PA1 / PHY-14,E>C,proposed
 XETH,3,GND,logic GND,return,proposed
