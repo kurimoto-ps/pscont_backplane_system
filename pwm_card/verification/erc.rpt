@@ -1,0 +1,34 @@
+ERC report (2026-12-12T18:20:05, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+
+***** Sheet /02   DC input and converters/
+
+***** Sheet /03   STM32G474VBT6   /   LQFP100/
+
+***** Sheet /04   Card connector and serial link/
+
+***** Sheet /05   Mode selection and feedback/
+
+***** Sheet /06   Six fault latches and run memory/
+
+***** Sheet /07   Run gate and heartbeat/
+
+***** Sheet /08   Pulse distribution/
+
+***** Sheet /09   HFBR-1522ETZ   /   CH 1 - 3/
+
+***** Sheet /10   HFBR-1522ETZ   /   CH 4 - 6/
+
+***** Sheet /11   HFBR-2522ETZ   /   optical feedback/
+
+***** Sheet /12   HILS   /   prototype header/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

@@ -1,0 +1,8 @@
+Rev 0.5 U3: 100 pins, 19 selected nets match
+160 MHz [6] exact 201 /201 max error (ns) 0.0
+144 MHz [6] exact 41 /201 max error (ns) 22.22222222222222
+144 MHz [0, 1, 2, 3, 4, 5, 6, 7] exact 41 /201 max error (ns) 22.22222222222222
+40 MHz [4] exact 201 /201 max error (ns) 0.0
+80000000 Hz, slopes 2 max error (Hz) 0.049251281030794486
+36000000 Hz, slopes 1 max error (Hz) 0.05283757338551859
+G474 ideal S1/S4: equal duty and 180 degrees, 9 cases passed

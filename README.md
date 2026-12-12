@@ -1,5 +1,9 @@
 # pscont_backplane_system
 
+**設計・レビュー**　[回路図・アートワークの共通ルール](DESIGN_RULES.md) · [部品照合・製造データの確認手順](AGENTS.md)
+
+**6 CH PWMカード**　[設計根拠とセルフレビュー PDF](pwm_card/PWM6_design_review.pdf) · [構成・接続](pwm_card/README.md) · [回路図PDF](pwm_card/pwm6.pdf) · [部品表](pwm_card/BOM.csv)
+
 **PWM・DACカードの単体試験**　[J-PARC演算子基板を載せる1スロット試験アダプタ](test_adapters/jparc_bench_adapter/README.md) · [回路図PDF](test_adapters/jparc_bench_adapter/jparc_bench_adapter.pdf)
 
 **2マスターのクレート収容案**　[電源8 HP＋コンバータ36 HP＋チョッパ36 HP](backplane_board/mechanical/dual_master_crate/README.md) · [正面図・電源ベイの立体図・容量比較（PDF）](backplane_board/mechanical/dual_master_crate/dual_master_crate.pdf)

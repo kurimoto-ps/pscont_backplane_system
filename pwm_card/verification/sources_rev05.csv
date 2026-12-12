@@ -1,0 +1,22 @@
+﻿資料,URL,SHA256
+UM2448 Rev 9　§8.1.2 表6　STDC14,https://www.st.com/resource/en/user_manual/um2448-stlinkv3set-debuggerprogrammer-for-stm8-and-stm32-stmicroelectronics.pdf,703ffb141b3f21f5406f05958fd718a32c087e849051061bcd03ffc26113bd29
+AN5093 Rev 2　§2.1・7.4　基本回路,https://www.st.com/resource/en/application_note/an5093-getting-started-with-stm32g4-series--hardware-development-boards-stmicroelectronics.pdf,293ef61adb34c3a332f929f713f94fce26c381ed84d2f2c0be92e254cd9beea5
+NUCLEO-G474RE　MB1367 D01　シート3・4,https://www.st.com/resource/en/schematic_pack/mb1367-g474re-d01-schematic.pdf,1e8530590c2b33ce02427ab899e486cf1d1099b1ec2c06d93a394148e5e44452
+STM32G474E-EVAL　MB1397 B04　別パッケージ,https://www.st.com/resource/en/schematic_pack/mb1397-g474e-b04_schematic.pdf,9d36e7bbce3aeeac59995df43ce679e0eaffd48c320a34373a4110b50d83cb6f
+RM0440 Rev 9,https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf,7f8c15bc667c46614e2c5ad0341b9eaa20e8d417f21b819b9f2dde7dfe1ae564
+DS12288 Rev 6,https://www.st.com/resource/en/datasheet/stm32g474cb.pdf,b018e20dbe34b63a43e49365518b186ef0e0e8e899deeabc1c9f53a3a10c1add
+ES0430 Rev 10,https://www.st.com/resource/en/errata_sheet/es0430-stm32g471xx473xx474xx483xx484xx-device-errata-stmicroelectronics.pdf,b94cdbe0a62a214fc7078be8f8e5987ef4c9b26423eee1982074b30e3864790b
+Samtec FTSH DV　Rev H　図1・2,https://suddendocs.samtec.com/prints/ftsh-1xx-xx-xxx-dv-xxx-footprint.pdf,caa205b92560423f3b0aea9c69d6c38340d1b7f01b0655092994450e935edcb3
+Broadcom AV02-3283EN　HFBR　pp.4–5・13–18,https://docs.broadcom.com/doc/AV02-3283EN,fad0809451a92483532b813f7b1b11ecd70c2f4a5d115bac6f27757828316d65
+TI DS90LV047A　SNLS044D,https://www.ti.com/lit/ds/symlink/ds90lv047a.pdf,ed31d28c7fa80b5a62ba0897122baec7fab0bc4e574c580aa8f1b2c7efad9ff4
+TI DS90LV048A　SNLS045C,https://www.ti.com/lit/ds/symlink/ds90lv048a.pdf,59aca1e089c7c4a42565be34eea5ae7089c25ab854b138e92b9c2f9817cadd4c
+TI SN74LVC157A　SCAS292S,https://www.ti.com/lit/ds/symlink/sn74lvc157a.pdf,614dab634b235d0091ee1d594391518a1967ec9abb5f3bec7b1c595fd12b7624
+TI SN74LVC1G74　SCES794G,https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf,e46a5a867fec742290000dca5ed3b291535f3c4418ef2ae267acc4ab51b26d8a
+TI SN74LVC1G123　SCES586E,https://www.ti.com/lit/ds/symlink/sn74lvc1g123.pdf,7248ef0ff62af4d2da172bb2900f0f1f136a6ae90109a6485228e01269fa1c1d
+TI SN75451B　SLRS021E,https://www.ti.com/lit/ds/symlink/sn75451b.pdf,106daba5b3ec3513c8ef3e8ce5ffe2b4388bd2cc951a16112cbc8d489f6d441a
+TI SN74AHCT08　SCLS237P,https://www.ti.com/lit/ds/symlink/sn74ahct08.pdf,637a792350a919a727c6ffb452ece03699a368a07a9ec31d159125d1928b093b
+Nexperia 74LVC14A,https://assets.nexperia.com/documents/data-sheet/74LVC14A.pdf,web参照
+Nexperia 74LVC08A,https://assets.nexperia.com/documents/data-sheet/74LVC08A.pdf,web参照
+TRACO POWER　TSR 1,https://www.tracopower.com/sites/default/files/products/datasheets/tsr1_datasheet.pdf,web参照
+TRACO POWER　TSR 2,https://www.tracopower.com/sites/default/files/products/datasheets/tsr2_datasheet.pdf,web参照
+提供図 TEP518B　2/2,提供資料,334152e721f39fc3754cfd88022da5ff14d0567c776bc1ee9b8a74c3e3138c70
