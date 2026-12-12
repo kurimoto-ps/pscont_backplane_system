@@ -1,0 +1,965 @@
+(kicad_sch (version 20260101) (generator eeschema) (uuid "2baa7ad2-0a9c-582c-90fb-51e8066b38cb") (paper "A2") (title_block (title "Command driver and asynchronous permit latch") (date "2026-12-06") (rev "0.1") (company "PSCONT") (comment 1 "J-PARC compute module / single-slot bench adapter")) (lib_symbols (symbol "Bench:DS90LV047A" (pin_names (offset 0.8)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.35 1.35)) ))(property "Value" "DS90LV047A" (at 0 5.08 0) (effects (font (size 1.35 1.35)) ))(symbol "DS90LV047A_1_1" (rectangle (start -25.4 6.35) (end 25.4 -93.98) (stroke (width 0.254) (type default)) (fill (type background)))(pin output line (at 30.48 0 180) (length 5.08) (name "OUT1+" (effects (font (size 1.48 1.48)) )) (number "15" (effects (font (size 1.4 1.4)) )))(pin output line (at 30.48 -7.62 180) (length 5.08) (name "OUT1-" (effects (font (size 1.48 1.48)) )) (number "16" (effects (font (size 1.4 1.4)) )))(pin input line (at -30.48 -3.81 0) (length 5.08) (name "IN1" (effects (font (size 1.48 1.48)) )) (number "2" (effects (font (size 1.4 1.4)) )))(pin output line (at 30.48 -16.51 180) (length 5.08) (name "OUT2+" (effects (font (size 1.48 1.48)) )) (number "14" (effects (font (size 1.4 1.4)) )))(pin output line (at 30.48 -24.13 180) (length 5.08) (name "OUT2-" (effects (font (size 1.48 1.48)) )) (number "13" (effects (font (size 1.4 1.4)) )))(pin input line (at -30.48 -20.32 0) (length 5.08) (name "IN2" (effects (font (size 1.48 1.48)) )) (number "3" (effects (font (size 1.4 1.4)) )))(pin output line (at 30.48 -33.02 180) (length 5.08) (name "OUT3+" (effects (font (size 1.48 1.48)) )) (number "11" (effects (font (size 1.4 1.4)) )))(pin output line (at 30.48 -40.64 180) (length 5.08) (name "OUT3-" (effects (font (size 1.48 1.48)) )) (number "12" (effects (font (size 1.4 1.4)) )))(pin input line (at -30.48 -36.83 0) (length 5.08) (name "IN3" (effects (font (size 1.48 1.48)) )) (number "6" (effects (font (size 1.4 1.4)) )))(pin output line (at 30.48 -49.53 180) (length 5.08) (name "OUT4+" (effects (font (size 1.48 1.48)) )) (number "10" (effects (font (size 1.4 1.4)) )))(pin output line (at 30.48 -57.15 180) (length 5.08) (name "OUT4-" (effects (font (size 1.48 1.48)) )) (number "9" (effects (font (size 1.4 1.4)) )))(pin input line (at -30.48 -53.34 0) (length 5.08) (name "IN4" (effects (font (size 1.48 1.48)) )) (number "7" (effects (font (size 1.4 1.4)) )))(pin input line (at -30.48 -71.12 0) (length 5.08) (name "EN" (effects (font (size 1.48 1.48)) )) (number "1" (effects (font (size 1.4 1.4)) )))(pin input line (at -30.48 -85.09 0) (length 5.08) (name "EN*" (effects (font (size 1.48 1.48)) )) (number "8" (effects (font (size 1.4 1.4)) )))(pin power_in line (at 30.48 -71.12 180) (length 5.08) (name "VCC" (effects (font (size 1.48 1.48)) )) (number "4" (effects (font (size 1.4 1.4)) )))(pin power_in line (at 30.48 -86.36 180) (length 5.08) (name "GND" (effects (font (size 1.48 1.48)) )) (number "5" (effects (font (size 1.4 1.4)) )))))
+(symbol "Bench:NOR3" (pin_names (offset 0.8)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.35 1.35)) ))(property "Value" "NOR3" (at 0 5.08 0) (effects (font (size 1.35 1.35)) ))(symbol "NOR3_1_1" (rectangle (start -16.51 6.35) (end 16.51 -54.61) (stroke (width 0.254) (type default)) (fill (type background)))(pin input line (at -21.59 0 0) (length 5.08) (name "A" (effects (font (size 1.48 1.48)) )) (number "1" (effects (font (size 1.4 1.4)) )))(pin input line (at -21.59 -12.7 0) (length 5.08) (name "B" (effects (font (size 1.48 1.48)) )) (number "3" (effects (font (size 1.4 1.4)) )))(pin input line (at -21.59 -25.4 0) (length 5.08) (name "C" (effects (font (size 1.48 1.48)) )) (number "6" (effects (font (size 1.4 1.4)) )))(pin output line (at 21.59 0 180) (length 5.08) (name "Y" (effects (font (size 1.48 1.48)) )) (number "4" (effects (font (size 1.4 1.4)) )))(pin power_in line (at 21.59 -33.02 180) (length 5.08) (name "VCC" (effects (font (size 1.48 1.48)) )) (number "5" (effects (font (size 1.4 1.4)) )))(pin power_in line (at 21.59 -48.26 180) (length 5.08) (name "GND" (effects (font (size 1.48 1.48)) )) (number "2" (effects (font (size 1.4 1.4)) )))))
+(symbol "Bench:Permit_DFF" (pin_names (offset 0.8)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.35 1.35)) ))(property "Value" "Permit_DFF" (at 0 5.08 0) (effects (font (size 1.35 1.35)) ))(symbol "Permit_DFF_1_1" (rectangle (start -17.78 6.35) (end 17.78 -72.39) (stroke (width 0.254) (type default)) (fill (type background)))(pin input line (at -22.86 0 0) (length 5.08) (name "CLR*" (effects (font (size 1.48 1.48)) )) (number "6" (effects (font (size 1.4 1.4)) )))(pin input line (at -22.86 -20.32 0) (length 5.08) (name "CLK" (effects (font (size 1.48 1.48)) )) (number "1" (effects (font (size 1.4 1.4)) )))(pin input line (at -22.86 -38.1 0) (length 5.08) (name "D" (effects (font (size 1.48 1.48)) )) (number "2" (effects (font (size 1.4 1.4)) )))(pin input line (at -22.86 -50.8 0) (length 5.08) (name "PRE*" (effects (font (size 1.48 1.48)) )) (number "7" (effects (font (size 1.4 1.4)) )))(pin output line (at 22.86 0 180) (length 5.08) (name "Q*" (effects (font (size 1.48 1.48)) )) (number "3" (effects (font (size 1.4 1.4)) )))(pin output line (at 22.86 -20.32 180) (length 5.08) (name "Q" (effects (font (size 1.48 1.48)) )) (number "5" (effects (font (size 1.4 1.4)) )))(pin power_in line (at 22.86 -50.8 180) (length 5.08) (name "VCC" (effects (font (size 1.48 1.48)) )) (number "8" (effects (font (size 1.4 1.4)) )))(pin power_in line (at 22.86 -66.04 180) (length 5.08) (name "GND" (effects (font (size 1.48 1.48)) )) (number "4" (effects (font (size 1.4 1.4)) )))))
+(symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Switch:SW_Push"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "SW"
+			(at 1.27 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SW_Push"
+			(at 0 -1.524 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "switch normally-open pushbutton push-button"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SW_Push_0_1"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 1.27) (xy 0 3.048)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 1.27) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:+3.3V"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "+3.3V_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "+3.3V_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:GND"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+(text "Command driver and asynchronous permit latch" (at 20.32 20.32 0) (effects (font (size 3.8 3.8)) (justify left)) (uuid "10026b34-c6a7-52b0-aa06-218545219f0f"))
+(text "Card [9] receives command data and a latched, active-low permit. Clearing the latch bypasses firmware." (at 20.32 30.48 0) (effects (font (size 2.0 2.0)) (justify left)) (uuid "a42739d4-f350-5bd9-ac5b-f5e7d9f81855"))
+(symbol (lib_id "Bench:DS90LV047A") (at 403.86 63.5 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "c6ce4894-ade5-5524-900f-35d8f3a127d6") (property "Reference" "U3" (at 403.86 44.45 0) (effects (font (size 1.85 1.85)) ))(property "Value" "DS90LV047A" (at 403.86 50.8 0) (effects (font (size 1.65 1.65)) ))(property "Footprint" "Package_SO:TSSOP-16_4.4x5mm_P0.65mm" (at 403.86 63.5 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Manufacturer" "Texas Instruments" (at 403.86 63.5 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "MPN" "DS90LV047ATMTC/NOPB" (at 403.86 63.5 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Supplier_URL" "https://www.digikey.com/en/products/detail/texas-instruments/DS90LV047ATMTC-NOPB/1191499" (at 403.86 63.5 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Description" "Quad LVDS transmitter" (at 403.86 63.5 0) (effects (font (size 1.35 1.35))  (hide yes))) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "U3") (unit 1)))))
+(hierarchical_label "MOSI" (shape input) (at 279.4 67.31 180) (effects (font (size 1.8 1.8)) (justify right)) (uuid "999b33d4-2287-51fb-82fc-12f26bf9bcb3"))
+(wire (pts (xy 279.4 67.31) (xy 323.85 67.31)) (stroke (width 0) (type default)) (uuid "217a9545-6e0a-55a9-a59e-5cb7a699031e"))
+(wire (pts (xy 323.85 67.31) (xy 373.38 67.31)) (stroke (width 0) (type default)) (uuid "51a053b9-9686-5a48-9117-07409e37f1e5"))
+(wire (pts (xy 323.85 67.31) (xy 323.85 63.5)) (stroke (width 0) (type default)) (uuid "dfa7d63c-83a1-5651-91a0-9ad4dde69ddd"))
+(junction (at 323.85 67.31) (diameter 0) (color 0 0 0 0) (uuid "b6a59489-2efe-5ae2-afc1-a74139f1251c"))
+(symbol (lib_id "Device:R") (at 323.85 59.69 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "e91b95d2-3ada-546c-8104-4c68fdf0876d") (property "Reference" "R6" (at 335.28 57.658 0) (effects (font (size 1.85 1.85)) ))(property "Value" "10k" (at 335.28 61.722 0) (effects (font (size 1.65 1.65)) ))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 323.85 59.69 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Manufacturer" "Yageo" (at 323.85 59.69 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "MPN" "RC0603FR-0710KL" (at 323.85 59.69 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Supplier_URL" "https://www.digikey.com/en/products/result?keywords=RC0603FR-0710KL" (at 323.85 59.69 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Description" "10k ohm, 1%" (at 323.85 59.69 0) (effects (font (size 1.35 1.35))  (hide yes))) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "R6") (unit 1)))))
+(wire (pts (xy 323.85 55.88) (xy 316.23 55.88)) (stroke (width 0) (type default)) (uuid "161093cb-2201-5aac-97e9-4203ad683fd0"))
+(wire (pts (xy 316.23 55.88) (xy 316.23 59.69)) (stroke (width 0) (type default)) (uuid "d8cddfbb-a1e5-58a8-a376-199ff5ce29a3"))
+(symbol (lib_id "power:GND") (at 316.23 59.69 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "564b9e34-7823-5353-a0c2-433ea4e10968") (property "Reference" "#PWR7011" (at 316.23 59.69 0) (effects (font (size 1.85 1.85))  (hide yes)))(property "Value" "GND" (at 316.23 64.77 0) (effects (font (size 1.65 1.65)) )) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "#PWR7011") (unit 1)))))
+(wire (pts (xy 434.34 63.5) (xy 505.46 63.5)) (stroke (width 0) (type default)) (uuid "3c45efe8-1e39-5e5d-85dd-0f9a1415014b"))
+(hierarchical_label "MOSI_P" (shape output) (at 505.46 63.5 0) (effects (font (size 1.8 1.8)) (justify left)) (uuid "fbd49784-0d7b-57fe-8dc7-124696465bd5"))
+(wire (pts (xy 434.34 71.12) (xy 505.46 71.12)) (stroke (width 0) (type default)) (uuid "0384ddcb-f921-556a-8a2f-72b97fbaee28"))
+(hierarchical_label "MOSI_N" (shape output) (at 505.46 71.12 0) (effects (font (size 1.8 1.8)) (justify left)) (uuid "195761bb-9004-5a96-8a49-4013c66451f6"))
+(wire (pts (xy 434.34 80.01) (xy 505.46 80.01)) (stroke (width 0) (type default)) (uuid "32ee7b06-5d24-5552-808f-be98bd3e8df6"))
+(hierarchical_label "RUN_PERMIT_N_P" (shape output) (at 505.46 80.01 0) (effects (font (size 1.8 1.8)) (justify left)) (uuid "a6f76efd-64c3-5ac9-b8fb-1593f09145bd"))
+(wire (pts (xy 434.34 87.63) (xy 505.46 87.63)) (stroke (width 0) (type default)) (uuid "4b8666c0-6878-54dc-9c9f-e43619fdd9f7"))
+(hierarchical_label "RUN_PERMIT_N_N" (shape output) (at 505.46 87.63 0) (effects (font (size 1.8 1.8)) (justify left)) (uuid "7de23bc6-dde5-5ef3-8a0a-c8ea1869dc86"))
+(no_connect (at 434.34 96.52) (uuid "9b873297-def0-5552-9044-6e6c97270431"))
+(no_connect (at 434.34 104.14) (uuid "aaaf3d92-4784-5cbc-89ca-62d91e3b1a0c"))
+(wire (pts (xy 373.38 100.33) (xy 360.68 100.33)) (stroke (width 0) (type default)) (uuid "8c475446-cbf0-500f-b2ef-19d2888324c6"))
+(no_connect (at 434.34 113.03) (uuid "4bb24e8a-3a2b-5102-873a-204ba978048c"))
+(no_connect (at 434.34 120.65) (uuid "7173f86a-f4b7-57cf-87b8-1a3259b114a2"))
+(wire (pts (xy 373.38 116.84) (xy 360.68 116.84)) (stroke (width 0) (type default)) (uuid "65e08e00-df64-59a9-8ceb-be90b35717d8"))
+(wire (pts (xy 360.68 100.33) (xy 360.68 116.84)) (stroke (width 0) (type default)) (uuid "2afb86f6-71dd-56f9-b532-ee3a1bf59b0f"))
+(junction (at 360.68 116.84) (diameter 0) (color 0 0 0 0) (uuid "90eb9fd6-e7dc-5949-9945-0ff44fd41f9d"))
+(wire (pts (xy 360.68 116.84) (xy 360.68 124.46)) (stroke (width 0) (type default)) (uuid "fbffedfa-05aa-59b1-a868-b3f844a64114"))
+(symbol (lib_id "power:GND") (at 360.68 124.46 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "8291de1d-9db0-5572-8f91-9514805eeceb") (property "Reference" "#PWR7029" (at 360.68 124.46 0) (effects (font (size 1.85 1.85))  (hide yes)))(property "Value" "GND" (at 360.68 129.54 0) (effects (font (size 1.65 1.65)) )) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "#PWR7029") (unit 1)))))
+(wire (pts (xy 373.38 134.62) (xy 360.68 134.62)) (stroke (width 0) (type default)) (uuid "26ffd424-be98-5260-b21b-a61e2b0185f5"))
+(wire (pts (xy 360.68 134.62) (xy 360.68 128.27)) (stroke (width 0) (type default)) (uuid "4f6ea1ff-78b3-5dea-812a-6952db2dc3b2"))
+(symbol (lib_id "power:+3.3V") (at 360.68 128.27 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "709c024c-e7ef-5974-a7d7-ada1c1fa6851") (property "Reference" "#PWR7032" (at 360.68 128.27 0) (effects (font (size 1.85 1.85))  (hide yes)))(property "Value" "+3.3V" (at 360.68 123.19 0) (effects (font (size 1.65 1.65)) )) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "#PWR7032") (unit 1)))))
+(hierarchical_label "PORT_DIS" (shape input) (at 313.69 148.59 180) (effects (font (size 1.8 1.8)) (justify right)) (uuid "5c5616d2-ca47-55b2-8a7c-6d3cdb19cac4"))
+(wire (pts (xy 313.69 148.59) (xy 373.38 148.59)) (stroke (width 0) (type default)) (uuid "b23ec8f4-2a55-5aaf-b78e-393375183d48"))
+(wire (pts (xy 434.34 134.62) (xy 471.17 134.62)) (stroke (width 0) (type default)) (uuid "02fa096f-5012-534f-9cbf-47d63033a15a"))
+(wire (pts (xy 434.34 149.86) (xy 471.17 149.86)) (stroke (width 0) (type default)) (uuid "6654dae2-6460-565c-9322-47ac9cf660da"))
+(wire (pts (xy 471.17 134.62) (xy 471.17 138.43)) (stroke (width 0) (type default)) (uuid "c484c10c-9ca8-5b04-9aa6-cb3af4177f09"))
+(wire (pts (xy 471.17 146.05) (xy 471.17 149.86)) (stroke (width 0) (type default)) (uuid "e2e894c4-1e86-503d-b71d-6f4b35d84550"))
+(symbol (lib_id "Device:C") (at 471.17 142.24 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "faaaf3ab-74c5-50d6-bf4e-b8c5107b677c") (property "Reference" "C5" (at 485.14 139.954 0) (effects (font (size 1.85 1.85)) ))(property "Value" "100 nF / 50 V" (at 485.14 144.526 0) (effects (font (size 1.65 1.65)) ))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 471.17 142.24 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Manufacturer" "Murata" (at 471.17 142.24 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "MPN" "GRM188R71H104KA93D" (at 471.17 142.24 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Supplier_URL" "https://www.digikey.com/en/products/detail/murata-electronics/GRM188R71H104KA93D/587854" (at 471.17 142.24 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Description" "100 nF 50 V X7R" (at 471.17 142.24 0) (effects (font (size 1.35 1.35))  (hide yes))) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "C5") (unit 1)))))
+(wire (pts (xy 471.17 134.62) (xy 511.81 134.62)) (stroke (width 0) (type default)) (uuid "311ed542-9d87-5ba9-967c-88f273fb7421"))
+(wire (pts (xy 471.17 149.86) (xy 511.81 149.86)) (stroke (width 0) (type default)) (uuid "d86bc7ff-0034-5131-ab11-2ad07fbacc57"))
+(junction (at 471.17 134.62) (diameter 0) (color 0 0 0 0) (uuid "1580c602-001d-5a55-8b58-d1ee7ea8fe70"))
+(junction (at 471.17 149.86) (diameter 0) (color 0 0 0 0) (uuid "8dac1a01-baae-5110-a753-6f2c5b9a6091"))
+(wire (pts (xy 511.81 134.62) (xy 511.81 138.43)) (stroke (width 0) (type default)) (uuid "65824815-a984-50b4-a3e8-b70ee6e8bf03"))
+(wire (pts (xy 511.81 146.05) (xy 511.81 149.86)) (stroke (width 0) (type default)) (uuid "427def30-abef-57df-a8d3-6ac109ec1ec6"))
+(symbol (lib_id "Device:C") (at 511.81 142.24 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "a51790de-1c43-50f5-844f-cd4063936d0b") (property "Reference" "C6" (at 525.78 139.954 0) (effects (font (size 1.85 1.85)) ))(property "Value" "1 nF / 50 V" (at 525.78 144.526 0) (effects (font (size 1.65 1.65)) ))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 511.81 142.24 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Manufacturer" "KEMET" (at 511.81 142.24 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "MPN" "C0603C102J5GACAUTO" (at 511.81 142.24 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Supplier_URL" "https://www.digikey.com/en/products/detail/kemet/C0603C102J5GACAUTO/3315056" (at 511.81 142.24 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Description" "1 nF 50 V C0G" (at 511.81 142.24 0) (effects (font (size 1.35 1.35))  (hide yes))) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "C6") (unit 1)))))
+(junction (at 511.81 134.62) (diameter 0) (color 0 0 0 0) (uuid "8a441528-6ca2-5776-9a07-26d6ae5dab4c"))
+(wire (pts (xy 511.81 134.62) (xy 534.67 134.62)) (stroke (width 0) (type default)) (uuid "c099d6d3-6282-590c-a4b6-7f662920d234"))
+(junction (at 511.81 149.86) (diameter 0) (color 0 0 0 0) (uuid "ecacf1a3-9fe4-530f-aca1-91080a44c206"))
+(wire (pts (xy 511.81 149.86) (xy 534.67 149.86)) (stroke (width 0) (type default)) (uuid "adefb8b7-0c7a-5537-bb67-e724834158db"))
+(wire (pts (xy 534.67 134.62) (xy 534.67 129.54)) (stroke (width 0) (type default)) (uuid "4a62bad0-933b-58ea-b3e9-6534671b5925"))
+(symbol (lib_id "power:+3.3V") (at 534.67 129.54 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "84958084-995b-5918-bb12-813555602619") (property "Reference" "#PWR7052" (at 534.67 129.54 0) (effects (font (size 1.85 1.85))  (hide yes)))(property "Value" "+3.3V" (at 534.67 124.46 0) (effects (font (size 1.65 1.65)) )) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "#PWR7052") (unit 1)))))
+(wire (pts (xy 534.67 149.86) (xy 534.67 154.94)) (stroke (width 0) (type default)) (uuid "eb4be650-c906-5842-88ad-306038403830"))
+(symbol (lib_id "power:GND") (at 534.67 154.94 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "58601b7f-22d9-565d-ad2e-0acf761d52a2") (property "Reference" "#PWR7054" (at 534.67 154.94 0) (effects (font (size 1.85 1.85))  (hide yes)))(property "Value" "GND" (at 534.67 160.02 0) (effects (font (size 1.65 1.65)) )) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "#PWR7054") (unit 1)))))
+(symbol (lib_id "Bench:NOR3") (at 102.87 195.58 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "c5c4b2ea-34bb-57d6-9f08-ae8cfa2afedd") (property "Reference" "U5" (at 102.87 175.26 0) (effects (font (size 1.85 1.85)) ))(property "Value" "SN74LVC1G27" (at 102.87 181.61 0) (effects (font (size 1.65 1.65)) ))(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 102.87 195.58 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Manufacturer" "Texas Instruments" (at 102.87 195.58 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "MPN" "SN74LVC1G27DBVR" (at 102.87 195.58 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Supplier_URL" "https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G27DBVR/664036" (at 102.87 195.58 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Description" "3-input NOR" (at 102.87 195.58 0) (effects (font (size 1.35 1.35))  (hide yes))) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "U5") (unit 1)))))
+(symbol (lib_id "Bench:Permit_DFF") (at 271.78 195.58 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "d25be6a6-4a0f-5396-bc36-9d3ff0378cc5") (property "Reference" "U6" (at 271.78 175.26 0) (effects (font (size 1.85 1.85)) ))(property "Value" "SN74LVC1G74" (at 271.78 181.61 0) (effects (font (size 1.65 1.65)) ))(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm" (at 271.78 195.58 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Manufacturer" "Texas Instruments" (at 271.78 195.58 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "MPN" "SN74LVC1G74DCUR" (at 271.78 195.58 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Supplier_URL" "https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G74DCUR/2195376" (at 271.78 195.58 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Description" "D flip-flop with asynchronous clear" (at 271.78 195.58 0) (effects (font (size 1.35 1.35))  (hide yes))) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "U6") (unit 1)))))
+(hierarchical_label "REQ_N" (shape input) (at 45.72 195.58 180) (effects (font (size 1.8 1.8)) (justify right)) (uuid "14445cd3-3501-5b47-ad5c-ef91734b066c"))
+(wire (pts (xy 45.72 195.58) (xy 69.85 195.58)) (stroke (width 0) (type default)) (uuid "4f57aa7c-7911-5b08-839e-2b49ad682b03"))
+(wire (pts (xy 69.85 195.58) (xy 81.28 195.58)) (stroke (width 0) (type default)) (uuid "52e89cf0-13eb-5fad-b2d2-b5c24099f3e8"))
+(wire (pts (xy 69.85 195.58) (xy 69.85 191.77)) (stroke (width 0) (type default)) (uuid "ed26d113-2575-50ad-8fcb-918280ebb1de"))
+(junction (at 69.85 195.58) (diameter 0) (color 0 0 0 0) (uuid "7c527ba2-7ff6-506a-8ddd-4ca4d17a67ab"))
+(symbol (lib_id "Device:R") (at 69.85 187.96 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "c5502b73-d56f-5ded-8a53-18963b4ab6eb") (property "Reference" "R7" (at 81.28 185.928 0) (effects (font (size 1.85 1.85)) ))(property "Value" "4.7k" (at 81.28 189.992 0) (effects (font (size 1.65 1.65)) ))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 69.85 187.96 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Manufacturer" "Yageo" (at 69.85 187.96 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "MPN" "RC0603FR-074K7L" (at 69.85 187.96 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Supplier_URL" "https://www.digikey.com/en/products/result?keywords=RC0603FR-074K7L" (at 69.85 187.96 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Description" "4.7k ohm, 1%" (at 69.85 187.96 0) (effects (font (size 1.35 1.35))  (hide yes))) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "R7") (unit 1)))))
+(wire (pts (xy 69.85 184.15) (xy 69.85 179.07)) (stroke (width 0) (type default)) (uuid "eecfec49-f119-58f1-86b0-d1388f7fbef6"))
+(symbol (lib_id "power:+3.3V") (at 69.85 179.07 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "117afa23-9f81-5dad-a4da-d20608dd1fb0") (property "Reference" "#PWR7064" (at 69.85 179.07 0) (effects (font (size 1.85 1.85))  (hide yes)))(property "Value" "+3.3V" (at 69.85 173.99 0) (effects (font (size 1.65 1.65)) )) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "#PWR7064") (unit 1)))))
+(hierarchical_label "HEALTH_RAW_N" (shape input) (at 45.72 208.28 180) (effects (font (size 1.8 1.8)) (justify right)) (uuid "8ea19826-5ba8-5014-af65-ad54f3f69c82"))
+(wire (pts (xy 45.72 208.28) (xy 81.28 208.28)) (stroke (width 0) (type default)) (uuid "49c1946d-0963-52d3-a021-b9603d1dd025"))
+(hierarchical_label "PORT_DIS" (shape input) (at 45.72 220.98 180) (effects (font (size 1.8 1.8)) (justify right)) (uuid "f722ea2d-04f1-5ada-8675-17d2ccd06176"))
+(wire (pts (xy 45.72 220.98) (xy 81.28 220.98)) (stroke (width 0) (type default)) (uuid "95ad3308-ef2c-57e4-9f8c-7abff1785963"))
+(wire (pts (xy 124.46 195.58) (xy 248.92 195.58)) (stroke (width 0) (type default)) (uuid "68cc5b32-8adc-549e-98b7-83794c8e4338"))
+(wire (pts (xy 124.46 228.6) (xy 161.29 228.6)) (stroke (width 0) (type default)) (uuid "3c8c4ac9-b69d-50fa-98c4-512b1ac94af7"))
+(wire (pts (xy 124.46 243.84) (xy 161.29 243.84)) (stroke (width 0) (type default)) (uuid "6408d57c-54e7-5f18-8dca-826e4eb34d61"))
+(wire (pts (xy 161.29 228.6) (xy 161.29 232.41)) (stroke (width 0) (type default)) (uuid "2f4a6db8-86b8-5cfb-8e28-2bcd7870d1bd"))
+(wire (pts (xy 161.29 240.03) (xy 161.29 243.84)) (stroke (width 0) (type default)) (uuid "f7ce25c4-7e85-58e2-b5c1-e39365e8723a"))
+(symbol (lib_id "Device:C") (at 161.29 236.22 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "e3bb47f9-6659-5e6c-8ddd-ed5376bc7cc8") (property "Reference" "C9" (at 175.26 233.934 0) (effects (font (size 1.85 1.85)) ))(property "Value" "100 nF / 50 V" (at 175.26 238.506 0) (effects (font (size 1.65 1.65)) ))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 161.29 236.22 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Manufacturer" "Murata" (at 161.29 236.22 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "MPN" "GRM188R71H104KA93D" (at 161.29 236.22 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Supplier_URL" "https://www.digikey.com/en/products/detail/murata-electronics/GRM188R71H104KA93D/587854" (at 161.29 236.22 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Description" "100 nF 50 V X7R" (at 161.29 236.22 0) (effects (font (size 1.35 1.35))  (hide yes))) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "C9") (unit 1)))))
+(junction (at 161.29 228.6) (diameter 0) (color 0 0 0 0) (uuid "d984bae0-386f-5109-aac9-490c780c0d65"))
+(wire (pts (xy 161.29 228.6) (xy 184.15 228.6)) (stroke (width 0) (type default)) (uuid "d14e13d6-58ec-5839-bbe5-1eb60f4757d3"))
+(junction (at 161.29 243.84) (diameter 0) (color 0 0 0 0) (uuid "42aba97c-eff0-53d7-ae5b-80ddcce8cb90"))
+(wire (pts (xy 161.29 243.84) (xy 184.15 243.84)) (stroke (width 0) (type default)) (uuid "c327b108-f5d7-514b-9e27-f56ece7feafe"))
+(wire (pts (xy 184.15 228.6) (xy 184.15 223.52)) (stroke (width 0) (type default)) (uuid "cc9a0050-f71f-55a6-9876-0c49c6576b4d"))
+(symbol (lib_id "power:+3.3V") (at 184.15 223.52 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "ac44587f-e096-5a05-b4da-4024caadd819") (property "Reference" "#PWR7080" (at 184.15 223.52 0) (effects (font (size 1.85 1.85))  (hide yes)))(property "Value" "+3.3V" (at 184.15 218.44 0) (effects (font (size 1.65 1.65)) )) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "#PWR7080") (unit 1)))))
+(wire (pts (xy 184.15 243.84) (xy 184.15 248.92)) (stroke (width 0) (type default)) (uuid "37e36285-624f-51a2-83c3-101a9cb75dc2"))
+(symbol (lib_id "power:GND") (at 184.15 248.92 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "3fd6604b-bcda-5d94-902a-b008f53a13ab") (property "Reference" "#PWR7082" (at 184.15 248.92 0) (effects (font (size 1.85 1.85))  (hide yes)))(property "Value" "GND" (at 184.15 254 0) (effects (font (size 1.65 1.65)) )) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "#PWR7082") (unit 1)))))
+(symbol (lib_id "Switch:SW_Push") (at 184.15 215.9 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "9f2a25ab-9a47-5cc4-b68e-2e46c50cbd2a") (property "Reference" "SW1" (at 184.15 203.2 0) (effects (font (size 1.85 1.85)) ))(property "Value" "ARM" (at 184.15 208.28 0) (effects (font (size 1.65 1.65)) ))(property "Footprint" "Button_Switch_THT:SW_TH_Tactile_Omron_B3F-100x" (at 184.15 215.9 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Manufacturer" "Omron" (at 184.15 215.9 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "MPN" "B3F-1000" (at 184.15 215.9 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Supplier_URL" "https://www.digikey.com/en/products/result?keywords=B3F-1000" (at 184.15 215.9 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Description" "Manual arm, momentary NO" (at 184.15 215.9 0) (effects (font (size 1.35 1.35))  (hide yes))) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "SW1") (unit 1)))))
+(wire (pts (xy 179.07 215.9) (xy 167.64 215.9)) (stroke (width 0) (type default)) (uuid "0185725f-e352-5840-9aa5-0f3cacc31a3c"))
+(wire (pts (xy 167.64 215.9) (xy 167.64 208.28)) (stroke (width 0) (type default)) (uuid "0a8d6833-d488-5088-a22c-c3c266768acc"))
+(symbol (lib_id "power:+3.3V") (at 167.64 208.28 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "34a37023-d5eb-53c3-ac2a-ceeb2c8fd097") (property "Reference" "#PWR7086" (at 167.64 208.28 0) (effects (font (size 1.85 1.85))  (hide yes)))(property "Value" "+3.3V" (at 167.64 203.2 0) (effects (font (size 1.65 1.65)) )) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "#PWR7086") (unit 1)))))
+(wire (pts (xy 189.23 215.9) (xy 209.55 215.9)) (stroke (width 0) (type default)) (uuid "8c201ff5-19e6-597e-a26d-a72e82e1ac6d"))
+(junction (at 209.55 215.9) (diameter 0) (color 0 0 0 0) (uuid "f5717655-1913-5677-8a01-e32a91f0bc6d"))
+(wire (pts (xy 209.55 215.9) (xy 248.92 215.9)) (stroke (width 0) (type default)) (uuid "3f72963f-d396-5dc7-8eeb-c0e0645f0467"))
+(wire (pts (xy 209.55 215.9) (xy 209.55 220.98)) (stroke (width 0) (type default)) (uuid "13a8d223-6d6b-5837-9ad6-b3f560f55367"))
+(symbol (lib_id "Device:R") (at 209.55 224.79 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "02aab088-ec4e-5e3e-a2ac-6bb1138bb4f4") (property "Reference" "R8" (at 220.98 222.758 0) (effects (font (size 1.85 1.85)) ))(property "Value" "4.7k" (at 220.98 226.822 0) (effects (font (size 1.65 1.65)) ))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 209.55 224.79 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Manufacturer" "Yageo" (at 209.55 224.79 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "MPN" "RC0603FR-074K7L" (at 209.55 224.79 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Supplier_URL" "https://www.digikey.com/en/products/result?keywords=RC0603FR-074K7L" (at 209.55 224.79 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Description" "4.7k ohm, 1%" (at 209.55 224.79 0) (effects (font (size 1.35 1.35))  (hide yes))) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "R8") (unit 1)))))
+(wire (pts (xy 209.55 228.6) (xy 209.55 236.22)) (stroke (width 0) (type default)) (uuid "38de7fcb-df8a-547b-97ed-31543ca547e1"))
+(symbol (lib_id "power:GND") (at 209.55 236.22 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "7bef3a2c-6ae4-530f-8b29-aec19446c001") (property "Reference" "#PWR7093" (at 209.55 236.22 0) (effects (font (size 1.85 1.85))  (hide yes)))(property "Value" "GND" (at 209.55 241.3 0) (effects (font (size 1.65 1.65)) )) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "#PWR7093") (unit 1)))))
+(wire (pts (xy 248.92 233.68) (xy 233.68 233.68)) (stroke (width 0) (type default)) (uuid "1909a8d3-a65b-513b-af0c-ab746ecb6718"))
+(wire (pts (xy 248.92 246.38) (xy 233.68 246.38)) (stroke (width 0) (type default)) (uuid "ad5c7550-7abd-5f41-8c16-c7fc27ec74de"))
+(wire (pts (xy 233.68 246.38) (xy 233.68 233.68)) (stroke (width 0) (type default)) (uuid "640931ae-1d27-5e88-a919-1b2965ab60a0"))
+(junction (at 233.68 233.68) (diameter 0) (color 0 0 0 0) (uuid "28f83f22-e72a-5273-a21c-1660589d7076"))
+(wire (pts (xy 233.68 233.68) (xy 233.68 227.33)) (stroke (width 0) (type default)) (uuid "512e5d99-eee5-5c01-b599-4f475fa163b9"))
+(symbol (lib_id "power:+3.3V") (at 233.68 227.33 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "6df9ae3d-8c09-5003-a369-a2bdac9c34df") (property "Reference" "#PWR7099" (at 233.68 227.33 0) (effects (font (size 1.85 1.85))  (hide yes)))(property "Value" "+3.3V" (at 233.68 222.25 0) (effects (font (size 1.65 1.65)) )) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "#PWR7099") (unit 1)))))
+(no_connect (at 294.64 215.9) (uuid "9c03e0d1-a7af-552c-8ed2-44b5853e89ba"))
+(wire (pts (xy 294.64 246.38) (xy 331.47 246.38)) (stroke (width 0) (type default)) (uuid "ee1b7697-6273-5376-8dee-764fdc298a32"))
+(wire (pts (xy 294.64 261.62) (xy 331.47 261.62)) (stroke (width 0) (type default)) (uuid "c7f9c07f-6c57-59d1-b9ad-200cbb873874"))
+(wire (pts (xy 331.47 246.38) (xy 331.47 250.19)) (stroke (width 0) (type default)) (uuid "135637cc-97a9-522a-bcbe-1e6e55a5102d"))
+(wire (pts (xy 331.47 257.81) (xy 331.47 261.62)) (stroke (width 0) (type default)) (uuid "535e74dc-892c-5bc5-807d-341059957c49"))
+(symbol (lib_id "Device:C") (at 331.47 254 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "f30e7940-8fe1-51ac-bc74-8f201922444b") (property "Reference" "C10" (at 345.44 251.714 0) (effects (font (size 1.85 1.85)) ))(property "Value" "100 nF / 50 V" (at 345.44 256.286 0) (effects (font (size 1.65 1.65)) ))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 331.47 254 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Manufacturer" "Murata" (at 331.47 254 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "MPN" "GRM188R71H104KA93D" (at 331.47 254 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Supplier_URL" "https://www.digikey.com/en/products/detail/murata-electronics/GRM188R71H104KA93D/587854" (at 331.47 254 0) (effects (font (size 1.35 1.35))  (hide yes)))(property "Description" "100 nF 50 V X7R" (at 331.47 254 0) (effects (font (size 1.35 1.35))  (hide yes))) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "C10") (unit 1)))))
+(junction (at 331.47 246.38) (diameter 0) (color 0 0 0 0) (uuid "7c85350a-9ef3-5b56-be49-ec4f96f5ea0d"))
+(wire (pts (xy 331.47 246.38) (xy 354.33 246.38)) (stroke (width 0) (type default)) (uuid "8f034bb9-5b9b-5a46-9bc9-c7c0b4d48a51"))
+(junction (at 331.47 261.62) (diameter 0) (color 0 0 0 0) (uuid "937c80ac-e884-5235-9133-5a3c72fcc8eb"))
+(wire (pts (xy 331.47 261.62) (xy 354.33 261.62)) (stroke (width 0) (type default)) (uuid "5dd28880-cf48-5bec-804c-778e50e86966"))
+(wire (pts (xy 354.33 246.38) (xy 354.33 241.3)) (stroke (width 0) (type default)) (uuid "16b57f7b-6011-5836-8b06-e6f785c45492"))
+(symbol (lib_id "power:+3.3V") (at 354.33 241.3 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "c68ad874-2fa9-53fe-a1a3-2f3046b65f0a") (property "Reference" "#PWR7111" (at 354.33 241.3 0) (effects (font (size 1.85 1.85))  (hide yes)))(property "Value" "+3.3V" (at 354.33 236.22 0) (effects (font (size 1.65 1.65)) )) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "#PWR7111") (unit 1)))))
+(wire (pts (xy 354.33 261.62) (xy 354.33 266.7)) (stroke (width 0) (type default)) (uuid "941fa1e2-9f08-5816-b72a-e1fd57c5072a"))
+(symbol (lib_id "power:GND") (at 354.33 266.7 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "8a561e5f-4cdd-57a5-a62d-2108465d4ae2") (property "Reference" "#PWR7113" (at 354.33 266.7 0) (effects (font (size 1.85 1.85))  (hide yes)))(property "Value" "GND" (at 354.33 271.78 0) (effects (font (size 1.65 1.65)) )) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "#PWR7113") (unit 1)))))
+(wire (pts (xy 294.64 195.58) (xy 342.9 195.58)) (stroke (width 0) (type default)) (uuid "8141088d-1ce8-514f-97f1-fdbad57d7d40"))
+(junction (at 342.9 195.58) (diameter 0) (color 0 0 0 0) (uuid "38bde173-b0a8-5b45-b0d8-91b04edcff1f"))
+(wire (pts (xy 342.9 195.58) (xy 342.9 83.82)) (stroke (width 0) (type default)) (uuid "63ee980d-74b5-5df1-9feb-10650c1d67ec"))
+(wire (pts (xy 342.9 83.82) (xy 373.38 83.82)) (stroke (width 0) (type default)) (uuid "6ee67f89-26ea-5190-99b0-bd6370bb9d55"))
+(wire (pts (xy 342.9 195.58) (xy 361.95 195.58)) (stroke (width 0) (type default)) (uuid "ebaec858-9731-53c1-9851-e4621d22d93f"))
+(symbol (lib_id "Connector:TestPoint") (at 361.95 195.58 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "6e5cd406-75c9-553a-b33b-92ae3bf4d4f4") (property "Reference" "TP19" (at 361.95 187.96 0) (effects (font (size 1.85 1.85)) ))(property "Value" "TestPoint" (at 361.95 184.15 0) (effects (font (size 1.65 1.65))  (hide yes)))(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm" (at 361.95 195.58 0) (effects (font (size 1.35 1.35))  (hide yes))) (instances (project "jparc_bench_adapter" (path "/1c8ef710-ea1e-5d93-9740-6d272dd90094/512d1cb9-15ee-5a56-bc73-f39a27cdda96/736a58fb-ac43-508d-abc1-8d9987cace7d" (reference "TP19") (unit 1)))))
+(text "U5 holds CLR* LOW if any input is HIGH: no request, card fault, or interface disabled." (at 31.75 303.53 0) (effects (font (size 2.5 2.5)) (justify left)) (uuid "e6fb1c37-64fc-52f4-ac80-a70b5def60bf"))
+(text "After all three inputs go LOW, pressing SW1 clocks D=1. Q* goes LOW and U3 can issue a permit." (at 31.75 317.5 0) (effects (font (size 2.5 2.5)) (justify left)) (uuid "3af7b8d8-c7d2-59d2-91e2-4ee7d384cdce"))
+(text "A fault clears Q without a clock. A fresh press is required after the card recovers. TP19 monitors Q*." (at 31.75 331.47 0) (effects (font (size 2.5 2.5)) (justify left)) (uuid "90ca26e5-8dcc-5648-b82e-9f0ed1661117"))
+(text "Card-side RUN_PERMIT_N receiver must default HIGH with no driver. Exercise using a dummy gate load." (at 31.75 345.44 0) (effects (font (size 2.5 2.5)) (justify left)) (uuid "393b1f1e-fc25-568c-8100-35cd11c024f3"))
+
+)

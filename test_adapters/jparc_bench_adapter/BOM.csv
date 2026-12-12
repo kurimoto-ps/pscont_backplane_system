@@ -1,0 +1,26 @@
+﻿References,Quantity,Manufacturer,MPN,Value,Footprint,Purchase_URL
+C1,1,Rubycon,50YXF22MEFC5X11,22 uF / 50 V,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,https://www.digikey.jp/en/products/detail/rubycon/50YXF22MEFC5X11/3562872
+C2,1,KYOCERA AVX,TAJD106K035RNJ,10 uF / 35 V,Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D,https://www.digikey.com/en/products/detail/kyocera-avx/TAJD106K035RNJ/564754
+"C3, C5, C7, C9, C10",5,Murata,GRM188R71H104KA93D,100 nF / 50 V,Capacitor_SMD:C_0603_1608Metric,https://www.digikey.com/en/products/detail/murata-electronics/GRM188R71H104KA93D/587854
+"C4, C6, C8",3,KEMET,C0603C102J5GACAUTO,1 nF / 50 V,Capacitor_SMD:C_0603_1608Metric,https://www.digikey.com/en/products/detail/kemet/C0603C102J5GACAUTO/3315056
+D1,1,Vishay,BZT52C10-E3-08,10 V,BP_Land:BZT52_SOD123,https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/BZT52C10-E3-08/7717449
+F1,1,Littelfuse,045402.5MR,2.5 A slow,Fuse:Fuse_Littelfuse-NANO2-451_453,https://www.digikey.com/en/products/result?keywords=045402.5MR
+F2,1,Littelfuse,0451001.MRL,1 A fast,Fuse:Fuse_Littelfuse-NANO2-451_453,https://www.digikey.com/en/products/detail/littelfuse-inc/0451001-MRL/700818
+J1,1,Phoenix Contact,1711725,12 V BENCH,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,https://www.digikey.com/en/products/detail/phoenix-contact/1711725/260395
+J2,1,HARTING,09232486825,09232486825,Connector_DIN:DIN41612_C2_3x16_Female_Vertical_THT,https://www.digikey.com/en/products/detail/harting/09232486825/3180447
+"J7, J8",2,Hirose,FX10A-80S/8-SV(71),FX10A-80S/8-SV(71),,https://www.digikey.com/en/products/detail/hirose-electric-co-ltd/FX10A-80S-8-SV-71/1036523
+"J9, J10",2,Hirose,FX10A-100S/10-SV(71),FX10A-100S/10-SV(71),,https://www.digikey.com/en/products/detail/hirose-electric-co-ltd/FX10A-100S-10-SV-71/1036525
+"JP1, JP2",2,Samtec,TSW-102-07-G-S,DUT CURRENT,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,https://www.digikey.com/en/products/detail/samtec-inc/TSW-102-07-G-S/1101325
+Q1,1,Infineon,IPD90P04P4L04ATMA2,IPD90P04P4L-04,Package_TO_SOT_SMD:TO-252-2,https://www.digikey.com/en/products/detail/infineon-technologies/IPD90P04P4L04ATMA2/11657625
+R1,1,Yageo,RC0603FR-071KL,1k,Resistor_SMD:R_0603_1608Metric,https://www.digikey.com/en/products/result?keywords=RC0603FR-071KL
+"R2, R3, R4, R5, R6",5,Yageo,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,https://www.digikey.com/en/products/result?keywords=RC0603FR-0710KL
+"R7, R8, R12, R15",4,Yageo,RC0603FR-074K7L,4.7k,Resistor_SMD:R_0603_1608Metric,https://www.digikey.com/en/products/result?keywords=RC0603FR-074K7L
+"R10, R11",2,Yageo,RC0603FR-07330RL,330,Resistor_SMD:R_0603_1608Metric,https://www.digikey.com/en/products/result?keywords=RC0603FR-07330RL
+"R13, R14",2,Yageo,RC0603FR-07100RL,100,Resistor_SMD:R_0603_1608Metric,https://www.digikey.com/en/products/result?keywords=RC0603FR-07100RL
+SW1,1,Omron,B3F-1000,ARM,Button_Switch_THT:SW_TH_Tactile_Omron_B3F-100x,https://www.digikey.com/en/products/result?keywords=B3F-1000
+U1,1,TRACO Power,TSR 2-2433,TSR 2-2433,Converter_DCDC:Converter_DCDC_TRACO_TSR2-xxxx_THT,https://www.digikey.com/en/products/detail/traco-power/TSR-2-2433/9383461
+"U2, U3",2,Texas Instruments,DS90LV047ATMTC/NOPB,DS90LV047A,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,https://www.digikey.com/en/products/detail/texas-instruments/DS90LV047ATMTC-NOPB/1191499
+U4,1,Texas Instruments,DS90LV048ATMTC/NOPB,DS90LV048A,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,https://www.digikey.com/en/products/detail/texas-instruments/DS90LV048ATMTC-NOPB/363539
+U5,1,Texas Instruments,SN74LVC1G27DBVR,SN74LVC1G27,Package_TO_SOT_SMD:SOT-23-6,https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G27DBVR/664036
+U6,1,Texas Instruments,SN74LVC1G74DCUR,SN74LVC1G74,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G74DCUR/2195376
+JP1 / JP2 accessories,2,Samtec,SNT-100-BK-G,2.54 mm shorting shunt,,https://www.digikey.com/en/products/detail/samtec-inc/SNT-100-BK-G/1756763
