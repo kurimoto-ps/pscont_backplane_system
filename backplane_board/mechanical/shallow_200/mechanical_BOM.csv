@@ -1,0 +1,22 @@
+品目,用途,メーカー・規格,品番・仕様,使用数,単位,手配・加工指示,参照URL
+SH01,下ガイドトレイ,MISUMI meviy,SH01_tray.step,1,枚,SPCC t2.0 内R2 三価クロメート白,https://jp.meviy.misumi-ec.com/help/ja/technical_info/shm_shape-material/3646/
+SH02,左ラック耳一体側板,MISUMI meviy,SH02_cheek.step,1,枚,SPCC t2.0 内R2 三価クロメート白,https://jp.meviy.misumi-ec.com/help/ja/technical_info/shm_guideline/3474/
+SH03,縦補強材,MISUMI meviy,SH03_rib.step,20,本,同一品。初回1本で曲げ加工・組付け検証後に残数を手配,https://jp.meviy.misumi-ec.com/help/ja/technical_info/shm_guideline/3474/
+SH04,上ガイドトレイ,MISUMI meviy,SH04_upper_tray.step,1,枚,SPCC t2.0 内R2 三価クロメート白,https://jp.meviy.misumi-ec.com/help/ja/technical_info/shm_guideline/3474/
+SH05,右ラック耳一体側板,MISUMI meviy,SH05_right_cheek.step,1,枚,SPCC t2.0 内R2 三価クロメート白,https://jp.meviy.misumi-ec.com/help/ja/technical_info/shm_guideline/3474/
+SH06,下カード前板固定バー,MISUMI meviy,SH06_lower_front_bar.step,1,本,前向き穴16個をM2.5×0.45通しタップに指定。天面7穴はφ3.4キリ,https://jp.meviy.misumi-ec.com/help/ja/technical_info/shm_guideline/3474/
+SH07,上カード前板固定バー,MISUMI meviy,SH07_upper_front_bar.step,1,本,前向き穴16個をM2.5×0.45通しタップに指定。取付面7穴はφ3.4キリ,https://jp.meviy.misumi-ec.com/help/ja/technical_info/shm_guideline/3474/
+G1,ガイド上下,タカチ,KL-N143,32,本,20本入×2袋。16枚分で8本余り,https://www.takachi-el.co.jp/products/KL
+J1,外部DC12 V入力,Phoenix Contact,1711725 / MKDS 3/ 2-5.08,1,個,裏面実装 2極 5.08 mm 24 A。1番+12 V・2番0 V,https://www.digikey.jp/en/products/detail/phoenix-contact/1711725/260395
+C160,マスター用受け,HARTING,02021602804,4,個,2個×2枚,https://www.harting.com/02021602804
+C48,PWM・DAC用受け,HARTING,09232486825,14,個,7個×2系統,https://www.harting.com/09232486825
+S1,バックプレン支持,標準カラー,外径6 内径3.2～3.3 長さ6 mm,54,個,通し・金属製。めねじスペーサへの置換時はねじ長を再設定,
+S2,前板固定バー支持,標準カラー,外径6 内径3.2～3.3 長さ2 mm,14,個,各バー7個,
+H1,PCBから縦補強材,メートルねじ,M3×16 なべ小ねじ・平座金・ナット,54,組,基板側頭部外径6 mm以下。平座金外径7 mm以下を裏面ナット側,
+H2,縦補強材の上下端,メートルねじ,M3×10 なべ小ねじ・平座金・ナット,40,組,板厚2+2。ナットは補強材の内側・対辺5.5,
+H3,固定バーから上下トレイ,メートルねじ,M3×12 なべ小ねじ・平座金・ナット,14,組,板厚2+カラー2+板厚2,
+H4,上下トレイから側板,メートルねじ,M4×10 なべ小ねじ・平座金・ナット,16,組,側板外面側は平座金。長穴でトレイ高さを調整,
+H5,カード前板固定,パネルねじ,M2.5×0.45,32,本,各カード上下1本。長さは実前板厚・抜け止め座に合わせる,
+H6,ラック耳固定,ラック付属品,M6ラックねじ・座金・対応ナット,8,組,ラック側のねじ方式に合わせる,
+W1,12 V配線,盤内配線,2.5 mm²銅線の+12 V・0 V 2本,1,組,線長・フェルール・保護器は外部電源および電路に合わせる,
+W2,配線支持,ナイロン結束バンド,幅4.8 mm以下,1,本,左側板の2個の7×3 mm開口を使用。通す向きは幅が7 mm側,

@@ -1,5 +1,7 @@
 # 6Uバックプレーンの部品配置と取付
 
+**現行の機構設計（2026-11-25）**　[外部12 V・裏面端子台・奥行200 mmの2マスター筐体](shallow_200/README.md) ／ [機構図PDF](shallow_200/shallow_200_review.pdf) ／ [MISUMI見積用の板金単品](shallow_200/sheet_metal/)。以下には電源搭載位置の検討履歴を含む。
+
 **2系統の収容案**　[8 HP電源ベイと36 HPのカード群2組](dual_master_crate/README.md) · [正面図・電源比較（PDF）](dual_master_crate/dual_master_crate.pdf)。
 
 **1マスター版**　[電源を前面左16 HPに収めた配置と固定方法](front_psu_16hp/README.md) · [3D組立図（PDF）](front_psu_16hp/PSCONT_front_PSU_views.pdf)。以下は先行版の記録。

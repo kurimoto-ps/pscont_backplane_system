@@ -1,0 +1,161 @@
+﻿feature,part,slot_or_index,X_mm,Y_mm,Z_mm,size_mm,axis
+guide hole,SH01,A-P1,55.8,31.0,10.425,dia4,Z
+guide hole,SH01,A-P1,55.8,152.0,10.425,dia4,Z
+guide hole,SH04,A-P1,55.8,31.0,256.275,dia4,Z
+guide hole,SH04,A-P1,55.8,152.0,256.275,dia4,Z
+front retention,SH06,A-P1,58.42,0,5.425,M2.5x0.45,Y
+front retention,SH07,A-P1,58.42,0,261.275,M2.5x0.45,Y
+guide hole,SH01,A-P2,76.12,31.0,10.425,dia4,Z
+guide hole,SH01,A-P2,76.12,152.0,10.425,dia4,Z
+guide hole,SH04,A-P2,76.12,31.0,256.275,dia4,Z
+guide hole,SH04,A-P2,76.12,152.0,256.275,dia4,Z
+front retention,SH06,A-P2,78.74,0,5.425,M2.5x0.45,Y
+front retention,SH07,A-P2,78.74,0,261.275,M2.5x0.45,Y
+guide hole,SH01,A-P3,96.44,31.0,10.425,dia4,Z
+guide hole,SH01,A-P3,96.44,152.0,10.425,dia4,Z
+guide hole,SH04,A-P3,96.44,31.0,256.275,dia4,Z
+guide hole,SH04,A-P3,96.44,152.0,256.275,dia4,Z
+front retention,SH06,A-P3,99.06,0,5.425,M2.5x0.45,Y
+front retention,SH07,A-P3,99.06,0,261.275,M2.5x0.45,Y
+guide hole,SH01,A-M,119.53,31.0,10.425,dia4,Z
+guide hole,SH01,A-M,119.53,152.0,10.425,dia4,Z
+guide hole,SH04,A-M,119.53,31.0,256.275,dia4,Z
+guide hole,SH04,A-M,119.53,152.0,256.275,dia4,Z
+front retention,SH06,A-M,119.38,0,5.425,M2.5x0.45,Y
+front retention,SH07,A-M,119.38,0,261.275,M2.5x0.45,Y
+guide hole,SH01,A-P4,157.4,31.0,10.425,dia4,Z
+guide hole,SH01,A-P4,157.4,152.0,10.425,dia4,Z
+guide hole,SH04,A-P4,157.4,31.0,256.275,dia4,Z
+guide hole,SH04,A-P4,157.4,152.0,256.275,dia4,Z
+front retention,SH06,A-P4,160.02,0,5.425,M2.5x0.45,Y
+front retention,SH07,A-P4,160.02,0,261.275,M2.5x0.45,Y
+guide hole,SH01,A-P5,177.72,31.0,10.425,dia4,Z
+guide hole,SH01,A-P5,177.72,152.0,10.425,dia4,Z
+guide hole,SH04,A-P5,177.72,31.0,256.275,dia4,Z
+guide hole,SH04,A-P5,177.72,152.0,256.275,dia4,Z
+front retention,SH06,A-P5,180.34,0,5.425,M2.5x0.45,Y
+front retention,SH07,A-P5,180.34,0,261.275,M2.5x0.45,Y
+guide hole,SH01,A-P6,198.04,31.0,10.425,dia4,Z
+guide hole,SH01,A-P6,198.04,152.0,10.425,dia4,Z
+guide hole,SH04,A-P6,198.04,31.0,256.275,dia4,Z
+guide hole,SH04,A-P6,198.04,152.0,256.275,dia4,Z
+front retention,SH06,A-P6,200.66,0,5.425,M2.5x0.45,Y
+front retention,SH07,A-P6,200.66,0,261.275,M2.5x0.45,Y
+guide hole,SH01,A-DAC,218.36,31.0,10.425,dia4,Z
+guide hole,SH01,A-DAC,218.36,152.0,10.425,dia4,Z
+guide hole,SH04,A-DAC,218.36,31.0,256.275,dia4,Z
+guide hole,SH04,A-DAC,218.36,152.0,256.275,dia4,Z
+front retention,SH06,A-DAC,220.98,0,5.425,M2.5x0.45,Y
+front retention,SH07,A-DAC,220.98,0,261.275,M2.5x0.45,Y
+guide hole,SH01,B-P1,238.68,31.0,10.425,dia4,Z
+guide hole,SH01,B-P1,238.68,152.0,10.425,dia4,Z
+guide hole,SH04,B-P1,238.68,31.0,256.275,dia4,Z
+guide hole,SH04,B-P1,238.68,152.0,256.275,dia4,Z
+front retention,SH06,B-P1,241.3,0,5.425,M2.5x0.45,Y
+front retention,SH07,B-P1,241.3,0,261.275,M2.5x0.45,Y
+guide hole,SH01,B-P2,259.0,31.0,10.425,dia4,Z
+guide hole,SH01,B-P2,259.0,152.0,10.425,dia4,Z
+guide hole,SH04,B-P2,259.0,31.0,256.275,dia4,Z
+guide hole,SH04,B-P2,259.0,152.0,256.275,dia4,Z
+front retention,SH06,B-P2,261.62,0,5.425,M2.5x0.45,Y
+front retention,SH07,B-P2,261.62,0,261.275,M2.5x0.45,Y
+guide hole,SH01,B-P3,279.32,31.0,10.425,dia4,Z
+guide hole,SH01,B-P3,279.32,152.0,10.425,dia4,Z
+guide hole,SH04,B-P3,279.32,31.0,256.275,dia4,Z
+guide hole,SH04,B-P3,279.32,152.0,256.275,dia4,Z
+front retention,SH06,B-P3,281.94,0,5.425,M2.5x0.45,Y
+front retention,SH07,B-P3,281.94,0,261.275,M2.5x0.45,Y
+guide hole,SH01,B-M,302.41,31.0,10.425,dia4,Z
+guide hole,SH01,B-M,302.41,152.0,10.425,dia4,Z
+guide hole,SH04,B-M,302.41,31.0,256.275,dia4,Z
+guide hole,SH04,B-M,302.41,152.0,256.275,dia4,Z
+front retention,SH06,B-M,302.26,0,5.425,M2.5x0.45,Y
+front retention,SH07,B-M,302.26,0,261.275,M2.5x0.45,Y
+guide hole,SH01,B-P4,340.28,31.0,10.425,dia4,Z
+guide hole,SH01,B-P4,340.28,152.0,10.425,dia4,Z
+guide hole,SH04,B-P4,340.28,31.0,256.275,dia4,Z
+guide hole,SH04,B-P4,340.28,152.0,256.275,dia4,Z
+front retention,SH06,B-P4,342.9,0,5.425,M2.5x0.45,Y
+front retention,SH07,B-P4,342.9,0,261.275,M2.5x0.45,Y
+guide hole,SH01,B-P5,360.6,31.0,10.425,dia4,Z
+guide hole,SH01,B-P5,360.6,152.0,10.425,dia4,Z
+guide hole,SH04,B-P5,360.6,31.0,256.275,dia4,Z
+guide hole,SH04,B-P5,360.6,152.0,256.275,dia4,Z
+front retention,SH06,B-P5,363.22,0,5.425,M2.5x0.45,Y
+front retention,SH07,B-P5,363.22,0,261.275,M2.5x0.45,Y
+guide hole,SH01,B-P6,380.92,31.0,10.425,dia4,Z
+guide hole,SH01,B-P6,380.92,152.0,10.425,dia4,Z
+guide hole,SH04,B-P6,380.92,31.0,256.275,dia4,Z
+guide hole,SH04,B-P6,380.92,152.0,256.275,dia4,Z
+front retention,SH06,B-P6,383.54,0,5.425,M2.5x0.45,Y
+front retention,SH07,B-P6,383.54,0,261.275,M2.5x0.45,Y
+guide hole,SH01,B-DAC,401.24,31.0,10.425,dia4,Z
+guide hole,SH01,B-DAC,401.24,152.0,10.425,dia4,Z
+guide hole,SH04,B-DAC,401.24,31.0,256.275,dia4,Z
+guide hole,SH04,B-DAC,401.24,152.0,256.275,dia4,Z
+front retention,SH06,B-DAC,403.86,0,5.425,M2.5x0.45,Y
+front retention,SH07,B-DAC,403.86,0,261.275,M2.5x0.45,Y
+rib end,SH01,1,10.0,193.34,10.425,dia3.4,Z
+rib end,SH04,1,10.0,193.34,256.275,dia3.4,Z
+rib end,SH01,2,50.45,193.34,10.425,dia3.4,Z
+rib end,SH04,2,50.45,193.34,256.275,dia3.4,Z
+rib end,SH01,3,70.77,193.34,10.425,dia3.4,Z
+rib end,SH04,3,70.77,193.34,256.275,dia3.4,Z
+rib end,SH01,4,91.09,193.34,10.425,dia3.4,Z
+rib end,SH04,4,91.09,193.34,256.275,dia3.4,Z
+rib end,SH01,5,111.41,193.34,10.425,dia3.4,Z
+rib end,SH04,5,111.41,193.34,256.275,dia3.4,Z
+rib end,SH01,6,136.56,193.34,10.425,dia3.4,Z
+rib end,SH04,6,136.56,193.34,256.275,dia3.4,Z
+rib end,SH01,7,152.05,193.34,10.425,dia3.4,Z
+rib end,SH04,7,152.05,193.34,256.275,dia3.4,Z
+rib end,SH01,8,172.37,193.34,10.425,dia3.4,Z
+rib end,SH04,8,172.37,193.34,256.275,dia3.4,Z
+rib end,SH01,9,192.69,193.34,10.425,dia3.4,Z
+rib end,SH04,9,192.69,193.34,256.275,dia3.4,Z
+rib end,SH01,10,213.01,193.34,10.425,dia3.4,Z
+rib end,SH04,10,213.01,193.34,256.275,dia3.4,Z
+rib end,SH01,11,233.33,193.34,10.425,dia3.4,Z
+rib end,SH04,11,233.33,193.34,256.275,dia3.4,Z
+rib end,SH01,12,253.65,193.34,10.425,dia3.4,Z
+rib end,SH04,12,253.65,193.34,256.275,dia3.4,Z
+rib end,SH01,13,273.97,193.34,10.425,dia3.4,Z
+rib end,SH04,13,273.97,193.34,256.275,dia3.4,Z
+rib end,SH01,14,294.29,193.34,10.425,dia3.4,Z
+rib end,SH04,14,294.29,193.34,256.275,dia3.4,Z
+rib end,SH01,15,319.44,193.34,10.425,dia3.4,Z
+rib end,SH04,15,319.44,193.34,256.275,dia3.4,Z
+rib end,SH01,16,334.93,193.34,10.425,dia3.4,Z
+rib end,SH04,16,334.93,193.34,256.275,dia3.4,Z
+rib end,SH01,17,355.25,193.34,10.425,dia3.4,Z
+rib end,SH04,17,355.25,193.34,256.275,dia3.4,Z
+rib end,SH01,18,375.57,193.34,10.425,dia3.4,Z
+rib end,SH04,18,375.57,193.34,256.275,dia3.4,Z
+rib end,SH01,19,395.89,193.34,10.425,dia3.4,Z
+rib end,SH04,19,395.89,193.34,256.275,dia3.4,Z
+rib end,SH01,20,416.21,193.34,10.425,dia3.4,Z
+rib end,SH04,20,416.21,193.34,256.275,dia3.4,Z
+rack ear,SH02,,-19.19,0.0,22.225,10x7 horizontal,Y
+rack ear,SH02,,-19.19,0.0,66.675,10x7 horizontal,Y
+rack ear,SH02,,-19.19,0.0,200.025,10x7 horizontal,Y
+rack ear,SH02,,-19.19,0.0,244.475,10x7 horizontal,Y
+rack ear,SH05,,445.91,0.0,22.225,10x7 horizontal,Y
+rack ear,SH05,,445.91,0.0,66.675,10x7 horizontal,Y
+rack ear,SH05,,445.91,0.0,200.025,10x7 horizontal,Y
+rack ear,SH05,,445.91,0.0,244.475,10x7 horizontal,Y
+tray fixing,SH02,,-4.5,24.0,20.425,6.5x4.5 vertical,X
+tray fixing,SH02,,-4.5,82.0,20.425,6.5x4.5 vertical,X
+tray fixing,SH02,,-4.5,148.0,20.425,6.5x4.5 vertical,X
+tray fixing,SH02,,-4.5,190.0,20.425,6.5x4.5 vertical,X
+tray fixing,SH02,,-4.5,24.0,246.275,6.5x4.5 vertical,X
+tray fixing,SH02,,-4.5,82.0,246.275,6.5x4.5 vertical,X
+tray fixing,SH02,,-4.5,148.0,246.275,6.5x4.5 vertical,X
+tray fixing,SH02,,-4.5,190.0,246.275,6.5x4.5 vertical,X
+tray fixing,SH05,,431.22,24.0,20.425,6.5x4.5 vertical,X
+tray fixing,SH05,,431.22,82.0,20.425,6.5x4.5 vertical,X
+tray fixing,SH05,,431.22,148.0,20.425,6.5x4.5 vertical,X
+tray fixing,SH05,,431.22,190.0,20.425,6.5x4.5 vertical,X
+tray fixing,SH05,,431.22,24.0,246.275,6.5x4.5 vertical,X
+tray fixing,SH05,,431.22,82.0,246.275,6.5x4.5 vertical,X
+tray fixing,SH05,,431.22,148.0,246.275,6.5x4.5 vertical,X
+tray fixing,SH05,,431.22,190.0,246.275,6.5x4.5 vertical,X
